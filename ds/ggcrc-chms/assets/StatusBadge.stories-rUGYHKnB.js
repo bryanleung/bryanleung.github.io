@@ -1,6 +1,6 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,n}from"./iframe-BlLs_pRU.js";var r,i,a,o,s,c,l,u;function d(){return(d=e((()=>{n(),r=[`draft`,`counting`,`posted`,`synced`,`syncing`,`failed`,`pending`,`paused`,`active`,`inactive`,`thanked`],i={title:`Components/StatusBadge`,component:t,args:{status:`posted`,plain:!1,size:`md`},argTypes:{status:{control:`select`,options:r},tone:{control:`select`,options:[void 0,`neutral`,`info`,`ok`,`warn`,`err`,`gratitude`]},size:{control:`inline-radio`,options:[`sm`,`md`,`lg`]}},parameters:{docs:{description:{component:`Batch and record status. It's always a word plus a dot, because color alone
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,y as n}from"./iframe-D5g5fViK.js";var r,i,a,o,s,c,l,u;function d(){return(d=e((()=>{t(),r=[`draft`,`counting`,`posted`,`synced`,`syncing`,`failed`,`pending`,`paused`,`active`,`inactive`,`thanked`],i={title:`Components/StatusBadge`,component:n,args:{status:`posted`,plain:!1,size:`md`},argTypes:{status:{control:`select`,options:r},tone:{control:`select`,options:[void 0,`neutral`,`info`,`ok`,`warn`,`err`,`gratitude`]},size:{control:`inline-radio`,options:[`sm`,`md`,`lg`]}},parameters:{docs:{description:{component:`Batch and record status. It's always a word plus a dot, because color alone
 isn't enough. Known statuses pick their own tone and translate with the
-Locale toolbar. Gratitude is for the giving app only.`}}}},a={},o={render:()=>({components:{DkStatusBadge:t},setup:()=>({statuses:r}),template:`<div class="flex flex-wrap gap-2"><DkStatusBadge v-for="s in statuses" :key="s" :status="s" /></div>`})},s={render:()=>({components:{DkStatusBadge:t},template:`
+Locale toolbar. Gratitude is for the giving app only.`}}}},a={},o={render:()=>({components:{DkStatusBadge:n},setup:()=>({statuses:r}),template:`<div class="flex flex-wrap gap-2"><DkStatusBadge v-for="s in statuses" :key="s" :status="s" /></div>`})},s={render:()=>({components:{DkStatusBadge:n},template:`
       <div class="flex flex-wrap gap-2">
         <DkStatusBadge tone="neutral" label="Neutral" />
         <DkStatusBadge tone="info" label="Info" />
@@ -8,7 +8,7 @@ Locale toolbar. Gratitude is for the giving app only.`}}}},a={},o={render:()=>({
         <DkStatusBadge tone="warn" label="Warning" />
         <DkStatusBadge tone="err" label="Error" />
         <DkStatusBadge tone="gratitude" label="Milestone reached" />
-      </div>`})},c={args:{status:`draft`,plain:!0}},l={render:()=>({components:{DkStatusBadge:t},template:`<div class="flex items-center gap-2"><DkStatusBadge status="counting" size="sm" /><DkStatusBadge status="counting" /><DkStatusBadge status="counting" size="lg" /></div>`})},u=[`Default`,`AllStatuses`,`Tones`,`Plain`,`Sizes`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{}`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+      </div>`})},c={args:{status:`draft`,plain:!0}},l={render:()=>({components:{DkStatusBadge:n},template:`<div class="flex items-center gap-2"><DkStatusBadge status="counting" size="sm" /><DkStatusBadge status="counting" /><DkStatusBadge status="counting" size="lg" /></div>`})},u=[`Default`,`AllStatuses`,`Tones`,`Plain`,`Sizes`],a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{}`,...a.parameters?.docs?.source}}},o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
   render: () => ({
     components: {
       DkStatusBadge

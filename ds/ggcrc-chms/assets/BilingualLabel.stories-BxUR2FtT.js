@@ -1,9 +1,9 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,n,s as r}from"./iframe-BlLs_pRU.js";var i,a,o,s,c,l;function u(){return(u=e((()=>{n(),i={title:`Components/BilingualLabel`,component:t,args:{en:`Sunday offering`,zh:`主日奉獻`,tone:`default`},argTypes:{tone:{control:`inline-radio`,options:[`strong`,`default`,`label`]}},parameters:{docs:{description:{component:`English on top, Traditional Chinese underneath at about 86% size in muted.
-Never put "Offering / 奉獻" on one line, and size the space for the Chinese.`}}}},a={},o={args:{tone:`strong`,en:`General fund`,zh:`常費`}},s={render:()=>({components:{DkBilingualLabel:t,DkCurrencyInput:r},template:`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{h as t,n,p as r}from"./iframe-D5g5fViK.js";var i,a,o,s,c,l;function u(){return(u=e((()=>{n(),i={title:`Components/BilingualLabel`,component:r,args:{en:`Sunday offering`,zh:`主日奉獻`,tone:`default`},argTypes:{tone:{control:`inline-radio`,options:[`strong`,`default`,`label`]}},parameters:{docs:{description:{component:`English on top, Traditional Chinese underneath at about 86% size in muted.
+Never put "Offering / 奉獻" on one line, and size the space for the Chinese.`}}}},a={},o={args:{tone:`strong`,en:`General fund`,zh:`常費`}},s={render:()=>({components:{DkBilingualLabel:r,DkCurrencyInput:t},template:`
       <div class="flex max-w-xs flex-col gap-1.5">
         <DkBilingualLabel as="label" for="amt" tone="label" en="Offering amount" zh="奉獻金額" />
         <DkCurrencyInput id="amt" />
-      </div>`})},c={parameters:{docs:{description:{story:`Chinese is often the longer line once it wraps. Give the column room for it.`}}},render:()=>({components:{DkBilingualLabel:t},template:`
+      </div>`})},c={parameters:{docs:{description:{story:`Chinese is often the longer line once it wraps. Give the column room for it.`}}},render:()=>({components:{DkBilingualLabel:r},template:`
       <div class="grid max-w-[220px] gap-4">
         <DkBilingualLabel tone="strong" en="Building fund" zh="建堂基金" />
         <DkBilingualLabel tone="strong" en="Benevolence" zh="愛心關懷基金（急難救助）" />

@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{_ as t,n}from"./iframe-BlLs_pRU.js";import{n as r,t as i}from"./Button-CZ1c0Biu.js";var a,o,s,c,l,u;function d(){return(d=e((()=>{r(),n(),a={title:`Components/PageHeader`,component:t,args:{title:`Offering batches`,description:`Each batch is one count of one service.`,sticky:!1},render:e=>({components:{DkPageHeader:t,UButton:i},setup:()=>({args:e}),template:`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{D as t,n}from"./iframe-D5g5fViK.js";import{n as r,t as i}from"./Button-C8qoaXXq.js";var a,o,s,c,l,u;function d(){return(d=e((()=>{r(),n(),a={title:`Components/PageHeader`,component:t,args:{title:`Offering batches`,description:`Each batch is one count of one service.`,sticky:!1},render:e=>({components:{DkPageHeader:t,UButton:i},setup:()=>({args:e}),template:`
       <DkPageHeader v-bind="args">
         <template #actions>
           <UButton label="Export" icon="i-lucide-download" color="neutral" variant="outline" />
