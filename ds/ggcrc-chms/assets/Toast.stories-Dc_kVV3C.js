@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{J as t,q as n}from"./iframe-C4T3YJSt.js";import{Pt as r,fn as i}from"./Icon-ChcXxaG1.js";import{n as a,t as o}from"./Button-CTcraOXg.js";import{n as s,r as c}from"./Toast-C-v1zwYk.js";var l,u,d,f;function p(){return(p=e((()=>{r(),a(),c(),n(),l={title:`Nuxt UI/Toast`,component:s,parameters:{docs:{story:{inline:!1,iframeHeight:260},description:{component:`A toast confirms something that just happened, in one line, bottom center,
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{J as t,q as n}from"./iframe-YlG2qReX.js";import{Pt as r,fn as i}from"./Icon-ChcXxaG1.js";import{n as a,t as o}from"./Button-CTcraOXg.js";import{n as s,r as c}from"./Toast-rluj17v4.js";var l,u,d,f;function p(){return(p=e((()=>{r(),a(),c(),n(),l={title:`Nuxt UI/Toast`,component:s,parameters:{docs:{story:{inline:!1,iframeHeight:260},description:{component:`A toast confirms something that just happened, in one line, bottom center,
 on the Night surface. Success is quiet and specific: "Batch posted.
 $4,210.00 to 3 funds." Errors don't go in toasts; use a banner next to the
 thing that failed.

@@ -1,10 +1,10 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,j as n,l as r,n as i,s as a}from"./iframe-C4T3YJSt.js";import{Bn as o,Pt as s}from"./Icon-ChcXxaG1.js";import{n as c,t as l}from"./Button-CTcraOXg.js";import{n as u,t as d}from"./Progress-ChVxQEp9.js";var f,p,m,h,g,_,v,y,b,x,S,C;function w(){return(w=e((()=>{s(),u(),c(),i(),f={title:`Components/SummaryList`,component:a,args:{label:`What the ZIP will have`,variant:`view`},parameters:{docs:{description:{component:`A bordered list of count rows that says exactly what's in something. Lead
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,j as n,l as r,n as i,s as a}from"./iframe-YlG2qReX.js";import{Bn as o,Pt as s}from"./Icon-ChcXxaG1.js";import{n as c,t as l}from"./Button-CTcraOXg.js";import{n as u,t as d}from"./Progress-ChVxQEp9.js";var f,p,m,h,g,_,v,y,b,x,S,C;function w(){return(w=e((()=>{s(),u(),c(),i(),f={title:`Components/SummaryList`,component:a,args:{label:`What the ZIP will have`,variant:`view`},parameters:{docs:{description:{component:`A bordered list of count rows that says exactly what's in something. Lead
 with the number. Rows can be plain (view), DkCheckRow (select), file rows
 with a status badge, or one standalone status row for a job that outlives
-the page. Stack the English and Chinese labels, never one line.`}}}},p=[{id:`members`,label:`Members`,zh:`會友`,count:`248`,file:`members.csv`,detail:`names, contacts, custom fields`},{id:`households`,label:`Households`,zh:`家庭`,count:`96`,file:`households.csv`,detail:`who lives together, addresses`},{id:`giving`,label:`Giving records`,zh:`奉獻紀錄`,count:`1,892`,file:`giving.csv`,detail:`every gift since Jan 2021`},{id:`batches`,label:`Offering batches`,zh:`奉獻批次`,count:`104`,file:`offering-batches.csv`,detail:`counted and posted, with totals`},{id:`attendance`,label:`Attendance`,zh:`出席紀錄`,count:`3,410`,file:`attendance.csv`,detail:`check-ins by service`}],m={render:e=>({components:{DkSummaryList:a,DkSummaryRow:t,DkStatusBadge:n},setup:()=>({args:e,TYPES:p}),template:`
+the page. Stack the English and Chinese labels, never one line.`}}}},p=[{id:`members`,label:`Members`,count:`248`,file:`members.csv`,detail:`names, contacts, custom fields`},{id:`households`,label:`Households`,count:`96`,file:`households.csv`,detail:`who lives together, addresses`},{id:`giving`,label:`Giving records`,count:`1,892`,file:`giving.csv`,detail:`every gift since Jan 2021`},{id:`batches`,label:`Offering batches`,count:`104`,file:`offering-batches.csv`,detail:`counted and posted, with totals`},{id:`attendance`,label:`Attendance`,count:`3,410`,file:`attendance.csv`,detail:`check-ins by service`}],m={render:e=>({components:{DkSummaryList:a,DkSummaryRow:t,DkStatusBadge:n},setup:()=>({args:e,TYPES:p}),template:`
       <div class="max-w-2xl">
         <DkSummaryList v-bind="args">
-          <DkSummaryRow v-for="t in TYPES" :key="t.id" dot :off="t.id === 'attendance'" :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail">
+          <DkSummaryRow v-for="t in TYPES" :key="t.id" dot :off="t.id === 'attendance'" :label="t.label" :count="t.count" :file="t.file" :detail="t.detail">
             <template #trailing><DkStatusBadge v-if="t.id === 'attendance'" status="notIncluded" plain /></template>
           </DkSummaryRow>
           <template #footer>Plus <span class="dk-num">README.txt</span> with every file and count. Never included: passwords or saved cards.</template>
@@ -21,7 +21,7 @@ the page. Stack the English and Chinese labels, never one line.`}}}},p=[{id:`mem
         <DkSummaryList v-bind="args">
           <DkCheckRow
             v-for="t in TYPES" :key="t.id" include-prefix
-            :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail"
+            :label="t.label" :count="t.count" :file="t.file" :detail="t.detail"
             :checked="on[t.id]" @update:checked="(v) => (on[t.id] = v === true)"
             :locked="t.id === 'batches' && on.giving" :note="t.id === 'batches' && on.giving ? 'Needed by giving records' : undefined"
           >
@@ -79,7 +79,7 @@ the page. Stack the English and Chinese labels, never one line.`}}}},p=[{id:`mem
     template: \`
       <div class="max-w-2xl">
         <DkSummaryList v-bind="args">
-          <DkSummaryRow v-for="t in TYPES" :key="t.id" dot :off="t.id === 'attendance'" :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail">
+          <DkSummaryRow v-for="t in TYPES" :key="t.id" dot :off="t.id === 'attendance'" :label="t.label" :count="t.count" :file="t.file" :detail="t.detail">
             <template #trailing><DkStatusBadge v-if="t.id === 'attendance'" status="notIncluded" plain /></template>
           </DkSummaryRow>
           <template #footer>Plus <span class="dk-num">README.txt</span> with every file and count. Never included: passwords or saved cards.</template>
@@ -134,7 +134,7 @@ the page. Stack the English and Chinese labels, never one line.`}}}},p=[{id:`mem
         <DkSummaryList v-bind="args">
           <DkCheckRow
             v-for="t in TYPES" :key="t.id" include-prefix
-            :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail"
+            :label="t.label" :count="t.count" :file="t.file" :detail="t.detail"
             :checked="on[t.id]" @update:checked="(v) => (on[t.id] = v === true)"
             :locked="t.id === 'batches' && on.giving" :note="t.id === 'batches' && on.giving ? 'Needed by giving records' : undefined"
           >

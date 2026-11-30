@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{A as t,C as n,F as r,L as i,V as a,a as o,j as s,k as c,n as l,p as u,s as d,z as f}from"./iframe-C4T3YJSt.js";import{Pt as p,nn as m}from"./Icon-ChcXxaG1.js";import{n as h,t as g}from"./Button-CTcraOXg.js";import{n as _,t as v}from"./FormField-lu4vkzYJ.js";import{n as y,r as b,t as x}from"./data-CSMhJn1y.js";var S,C,w,T,E,D,O,k,A,j,M,N,P,F,I,L,R;function z(){return(z=e((()=>{p(),h(),l(),_(),t(),y(),S=e=>new Intl.NumberFormat(`en-US`,{style:`currency`,currency:`USD`}).format(e),C=[{accessorKey:`name`,header:`Batch`,cell:({row:e})=>m(`span`,{class:`font-medium text-dk-text-strong`},e.original.name)},{accessorKey:`service`,header:`Service`},{accessorKey:`date`,header:`Date`,cell:({row:e})=>m(`span`,{class:`dk-num text-sm text-dk-text-2`},e.original.date)},{accessorKey:`status`,header:`Status`,cell:({row:e})=>m(s,{status:e.original.status})},{accessorKey:`total`,header:`Total`,cell:({row:e})=>S(e.original.total)}],w={title:`Components/AppShell`,component:a,args:{items:b,churchName:`GGCRC`},parameters:{dusk:{fullscreen:!0},docs:{description:{component:`An Admin page: the Night sidebar, plus a main area that scrolls on its own
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{A as t,C as n,F as r,L as i,V as a,a as o,j as s,k as c,n as l,p as u,s as d,z as f}from"./iframe-YlG2qReX.js";import{Pt as p,nn as m}from"./Icon-ChcXxaG1.js";import{n as h,t as g}from"./Button-CTcraOXg.js";import{n as _,t as v}from"./FormField-lu4vkzYJ.js";import{n as y,r as b,t as x}from"./data-CSMhJn1y.js";var S,C,w,T,E,D,O,k,A,j,M,N,P,F,I,L,R;function z(){return(z=e((()=>{p(),h(),l(),_(),t(),y(),S=e=>new Intl.NumberFormat(`en-US`,{style:`currency`,currency:`USD`}).format(e),C=[{accessorKey:`name`,header:`Batch`,cell:({row:e})=>m(`span`,{class:`font-medium text-dk-text-strong`},e.original.name)},{accessorKey:`service`,header:`Service`},{accessorKey:`date`,header:`Date`,cell:({row:e})=>m(`span`,{class:`dk-num text-sm text-dk-text-2`},e.original.date)},{accessorKey:`status`,header:`Status`,cell:({row:e})=>m(s,{status:e.original.status})},{accessorKey:`total`,header:`Total`,cell:({row:e})=>S(e.original.total)}],w={title:`Components/AppShell`,component:a,args:{items:b,churchName:`GGCRC`},parameters:{dusk:{fullscreen:!0},docs:{description:{component:`An Admin page: the Night sidebar, plus a main area that scrolls on its own
 under a sticky page header. It's also the \`app\` container the other
 components read for their tablet and phone rules. Try all three viewports
 in both themes.`}}},render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkDataTable:r,UButton:g},setup:()=>({args:e,batches:x,columns:C}),template:`
@@ -25,7 +25,7 @@ in both themes.`}}},render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkDataTa
             <template #actions><UButton label="New batch" icon="i-lucide-plus" /></template>
           </DkEmptyState>
         </div>
-      </DkAppShell>`})},j=[{id:`members`,label:`Members`,zh:`會友`,count:`248`,file:`members.csv`,detail:`names, contacts, custom fields`},{id:`households`,label:`Households`,zh:`家庭`,count:`96`,file:`households.csv`,detail:`who lives together, addresses`},{id:`giving`,label:`Giving records`,zh:`奉獻紀錄`,count:`1,892`,file:`giving.csv`,detail:`every gift since Jan 2021`},{id:`batches`,label:`Offering batches`,zh:`奉獻批次`,count:`104`,file:`offering-batches.csv`,detail:`counted and posted, with totals`},{id:`attendance`,label:`Attendance`,zh:`出席紀錄`,count:`3,410`,file:`attendance.csv`,detail:`check-ins by service`},{id:`congregations`,label:`Congregations`,zh:`堂會`,count:`2`,file:`congregations.csv`,detail:`English and 中文`},{id:`settings`,label:`Church settings`,zh:`教會設定`,count:`18`,file:`settings.csv`,detail:`4 funds, 12 custom fields`}],M={render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkBanner:u,DkSummaryList:d,DkSummaryRow:o,UButton:g},setup:()=>({args:{...e,items:b.map(e=>({...e,active:e.label===`Settings`}))},exportTypes:j}),template:`
+      </DkAppShell>`})},j=[{id:`members`,label:`Members`,count:`248`,file:`members.csv`,detail:`names, contacts, custom fields`},{id:`households`,label:`Households`,count:`96`,file:`households.csv`,detail:`who lives together, addresses`},{id:`giving`,label:`Giving records`,count:`1,892`,file:`giving.csv`,detail:`every gift since Jan 2021`},{id:`batches`,label:`Offering batches`,count:`104`,file:`offering-batches.csv`,detail:`counted and posted, with totals`},{id:`attendance`,label:`Attendance`,count:`3,410`,file:`attendance.csv`,detail:`check-ins by service`},{id:`congregations`,label:`Congregations`,count:`2`,file:`congregations.csv`,detail:`English and Cantonese`},{id:`settings`,label:`Church settings`,count:`18`,file:`settings.csv`,detail:`4 funds, 12 custom fields`}],M={render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkBanner:u,DkSummaryList:d,DkSummaryRow:o,UButton:g},setup:()=>({args:{...e,items:b.map(e=>({...e,active:e.label===`Settings`}))},exportTypes:j}),template:`
       <DkAppShell v-bind="args">
         <DkPageHeader title="Settings" />
         <nav class="dk-tabs dk-tabs--scroll mb-5" aria-label="Settings pages">
@@ -36,13 +36,10 @@ in both themes.`}}},render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkDataTa
         </nav>
         <section class="dk-panel overflow-clip">
           <div class="flex flex-col gap-5 px-6 pt-6 @max-phone/app:px-4" style="--dk-gutter: var(--space-6)">
-            <div class="flex flex-col gap-0.5">
-              <h2 class="type-section-title m-0 text-dk-text-strong">Export all church data</h2>
-              <span lang="zh-Hant" class="type-label text-dk-muted">匯出所有教會資料</span>
-            </div>
+            <h2 class="type-section-title m-0 text-dk-text-strong">Export all church data</h2>
             <div class="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-8 pb-6 @max-tablet/app:grid-cols-1 @max-tablet/app:gap-5 @max-tablet/app:pb-0">
               <DkSummaryList label="What the ZIP will have">
-                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail" />
+                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :count="t.count" :file="t.file" :detail="t.detail" />
                 <template #footer>Plus <span class="dk-num">README.txt</span> with every file and count. Never included: passwords or saved cards.</template>
               </DkSummaryList>
               <div class="dk-actionbar">
@@ -66,7 +63,7 @@ in both themes.`}}},render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkDataTa
           <div class="flex flex-col gap-5 px-6 pt-6 @max-phone/app:px-4" style="--dk-gutter: var(--space-6)">
             <div class="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-8 pb-6 @max-tablet/app:grid-cols-1 @max-tablet/app:gap-5 @max-tablet/app:pb-0">
               <DkSummaryList label="What the ZIP will have">
-                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail" />
+                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :count="t.count" :file="t.file" :detail="t.detail" />
               </DkSummaryList>
               <div class="flex flex-col gap-3 @max-tablet/app:hidden">
                 <UButton label="Export all data" icon="i-lucide-download" size="lg" block />
@@ -180,13 +177,10 @@ in both themes.`}}},render:e=>({components:{DkAppShell:a,DkPageHeader:f,DkDataTa
         </nav>
         <section class="dk-panel overflow-clip">
           <div class="flex flex-col gap-5 px-6 pt-6 @max-phone/app:px-4" style="--dk-gutter: var(--space-6)">
-            <div class="flex flex-col gap-0.5">
-              <h2 class="type-section-title m-0 text-dk-text-strong">Export all church data</h2>
-              <span lang="zh-Hant" class="type-label text-dk-muted">匯出所有教會資料</span>
-            </div>
+            <h2 class="type-section-title m-0 text-dk-text-strong">Export all church data</h2>
             <div class="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-8 pb-6 @max-tablet/app:grid-cols-1 @max-tablet/app:gap-5 @max-tablet/app:pb-0">
               <DkSummaryList label="What the ZIP will have">
-                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail" />
+                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :count="t.count" :file="t.file" :detail="t.detail" />
                 <template #footer>Plus <span class="dk-num">README.txt</span> with every file and count. Never included: passwords or saved cards.</template>
               </DkSummaryList>
               <div class="dk-actionbar">
@@ -251,7 +245,7 @@ scroll with a fade on the right edge.`,...M.parameters?.docs?.description}}},N.p
           <div class="flex flex-col gap-5 px-6 pt-6 @max-phone/app:px-4" style="--dk-gutter: var(--space-6)">
             <div class="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-8 pb-6 @max-tablet/app:grid-cols-1 @max-tablet/app:gap-5 @max-tablet/app:pb-0">
               <DkSummaryList label="What the ZIP will have">
-                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :label-zh="t.zh" :count="t.count" :file="t.file" :detail="t.detail" />
+                <DkSummaryRow v-for="t in exportTypes" :key="t.id" dot :label="t.label" :count="t.count" :file="t.file" :detail="t.detail" />
               </DkSummaryList>
               <div class="flex flex-col gap-3 @max-tablet/app:hidden">
                 <UButton label="Export all data" icon="i-lucide-download" size="lg" block />
