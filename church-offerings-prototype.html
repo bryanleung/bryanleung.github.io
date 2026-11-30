@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Offering Batch Entry</title>
 <meta name="description" content="Working prototype of a batch offering entry screen. Sample data only.">
 <meta name="robots" content="noindex">
@@ -576,6 +576,30 @@ a:hover{color:var(--text-strong)}
 html, body { height: 100%; }
 #app { position: fixed; inset: 0; min-height: 560px; background: var(--bg); }
 </style>
+<style>
+/* Phone batch entry: the entry list lives in a bottom drawer. */
+a{color:var(--text-2);text-decoration:none}
+a:hover{color:var(--text-strong)}
+.bd-go:hover{background:var(--accent-text)}
+.bd-go:focus-visible,.bd-btn:focus-visible,.bd-peek:focus-visible,.bd-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.bd-btn:hover{background:var(--line)}
+.bd-row:hover{background:var(--raise)}
+.bd-f{box-sizing:border-box;height:44px;min-width:0;padding:0 12px;background:var(--field);border:1px solid var(--field-line);border-radius:10px;color:var(--text-strong);font:inherit;font-size:16px;outline:0}
+.bd-f:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bd-q{display:block;box-sizing:border-box;width:100%;padding:14px 16px 8px;border:0;outline:0;resize:none;background:transparent;color:var(--text-strong);font-family:inherit;font-size:19px;line-height:26px;overflow-wrap:anywhere}
+.bd-q::placeholder{color:var(--muted)}
+.bd-title:hover{background:var(--raise) !important}
+.bd-title:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.bd-inl{box-sizing:border-box;padding:0 10px;background:var(--field);border:1px solid var(--accent);border-radius:8px;color:var(--text-strong);font-family:inherit;outline:0;box-shadow:0 0 0 3px var(--accent-soft)}
+.bd-roll{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bd-list{scrollbar-width:thin;scrollbar-color:var(--field-line) transparent}
+.bd-fly{position:absolute;z-index:30;pointer-events:none;transform-origin:left top;will-change:transform,opacity}
+@keyframes bd-land{0%{background:var(--accent-soft)}100%{background:transparent}}
+@keyframes bd-pop{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes bd-fade{from{opacity:0}to{opacity:1}}
+@keyframes bd-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.bd-roll{transition:none}.bd-fly{display:none}.bd-sheet{transition:none !important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -837,6 +861,276 @@ html, body { height: 100%; }
 </sc-if>
 </div>
 </template>
+<template id="dc-template-phone">
+<div data-theme="{{themeName}}" ref="{{setRoot}}" style="{{rootStyle}}">
+
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 12px 0 4px; box-sizing: border-box">
+    <a href="#" aria-label="Back to Offerings" title="Back to Offerings" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></a>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; flex-grow: 1">
+      <sc-if value="{{nameView}}" hint-placeholder-val="{{true}}">
+        <button class="bd-title" type="button" onClick="{{editName}}" aria-label="Rename batch, currently {{name}}" style="max-width: 100%; height: 26px; padding: 0 6px; margin-left: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--text-strong); font: inherit; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text">{{name}}</button>
+      </sc-if>
+      <sc-if value="{{nameEdit}}" hint-placeholder-val="{{false}}">
+        <input class="bd-inl" value="{{nameDraft}}" onChange="{{onNameDraft}}" onKeyDown="{{onNameKey}}" onBlur="{{commitName}}" autoFocus="{{yes}}" aria-label="Batch name" style="width: 220px; height: 28px; margin-left: -6px; font-size: 16px; font-weight: 600">
+      </sc-if>
+      <sc-if value="{{dateView}}" hint-placeholder-val="{{true}}">
+        <button class="bd-title" type="button" onClick="{{editDate}}" aria-label="Change batch date, currently {{dateLabel}}" style="display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 6px; margin-left: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path></svg>{{dateLabel}}</button>
+      </sc-if>
+      <sc-if value="{{dateEdit}}" hint-placeholder-val="{{false}}">
+        <input class="bd-inl" type="date" value="{{dateDraft}}" onChange="{{onDateDraft}}" onKeyDown="{{onDateKey}}" onBlur="{{commitDate}}" autoFocus="{{yes}}" aria-label="Batch date" style="width: 160px; height: 24px; margin-left: -6px; font-size: 13px">
+      </sc-if>
+    </div>
+    <span role="status" style="{{statusStyle}}">
+      <sc-if value="{{saving}}" hint-placeholder-val="{{false}}"><svg class="dk-spin" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6"></path></svg></sc-if>
+      <sc-if value="{{saved}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></sc-if>
+      {{statusLabel}}
+    </span>
+  </header>
+
+  <main class="dk-scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 88px; box-sizing: border-box">
+    <div style="flex: none; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--accent); border-radius: 16px; overflow: hidden">
+      <label style="display: block">
+        <span style="position: absolute; left: -9999px">Next offering</span>
+        <textarea class="bd-q dk-num" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" rows="{{qRows}}" enterKeyHint="go" placeholder="e.g. grace chen 100 general 75 missions 25" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </label>
+
+      <div aria-live="polite" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 32px; padding: 0 16px 12px">
+        <sc-if value="{{noQ}}" hint-placeholder-val="{{false}}">
+          <span style="font-size: 13px; color: var(--muted)">Giver, amount and fund show up here as you type.</span>
+        </sc-if>
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+          <span data-fly="{{c.fly}}" style="{{c.style}}"><sc-if value="{{c.hasDot}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="{{c.dot}}"></span></sc-if>{{c.text}}<sc-if value="{{c.hasTag}}" hint-placeholder-val="{{false}}"><span style="font-family: var(--font-mono); font-size: 12px; font-weight: 400; opacity: 0.75">{{c.tag}}</span></sc-if></span>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}">
+        <span style="padding: 0 16px 10px; font-size: 13px; font-weight: 600; color: var(--err)">{{errText}}</span>
+      </sc-if>
+
+      <sc-if value="{{whoChoices}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px">
+          <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+            <button class="bd-btn" type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <div style="display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 8px; border-top: 1px solid var(--line); background: var(--panel-2)">
+        <button class="bd-btn" type="button" onClick="{{openCfg}}" aria-label="Entry defaults: {{defaultsLabel}}" style="display: flex; align-items: center; gap: 8px; min-width: 0; height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6"></path><circle cx="10" cy="4.5" r="1.5"></circle><circle cx="6" cy="11.5" r="1.5"></circle></svg>
+          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{defaultsLabel}}</span>
+        </button>
+        <span style="flex-grow: 1"></span>
+        <button class="bd-go" type="button" onClick="{{record}}" disabled="{{cantRecord}}" style="{{recordStyle}}">Record
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v5a2 2 0 0 1-2 2H4"></path><path d="M7 7l-3 3 3 3"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <sc-if value="{{showExample}}" hint-placeholder-val="{{false}}">
+      <button class="dk-btn dk-btn--secondary" type="button" onClick="{{tryExample}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; height: auto; min-height: 56px; padding: 10px 16px; text-align: left">Fill in an example<span class="dk-num" style="font-size: 13px; font-weight: 400; color: var(--muted)">grace chen 100 chk 1047 general</span></button>
+    </sc-if>
+
+    <section aria-labelledby="bd-tips" style="display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 0">
+      <h2 id="bd-tips" style="margin: 0; font-size: 13px; font-weight: 600; color: var(--text-2)">Typing shortcuts</h2>
+      <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); row-gap: 9px; column-gap: 12px; align-items: baseline; font-size: 13px; color: var(--muted)">
+        <span><span class="dk-kbd">0412</span></span><span>Find a giver by envelope number</span>
+        <span><span class="dk-kbd">chk 1047</span></span><span>Paid by check, with its number</span>
+        <span><span class="dk-kbd">anon</span></span><span>A gift with no name</span>
+        <span><span class="dk-kbd">75 missions</span></span><span>Split part of the gift into a fund</span>
+        <span><span class="dk-kbd">@missions</span></span><span>Make Missions the default fund</span>
+      </div>
+    </section>
+  </main>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+    <button type="button" tabIndex="-1" aria-hidden="true" onClick="{{closeSheet}}" style="position: absolute; inset: 0; z-index: 20; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(15, 12, 24, 0.45); cursor: default; animation: bd-fade .3s ease"></button>
+  </sc-if>
+
+  <section class="bd-sheet" role="{{sheetRole}}" aria-modal="{{open}}" aria-label="Entries" onKeyDown="{{onSheetKey}}" style="{{sheetStyle}}">
+    <div onPointerDown="{{dragStart}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragEnd}}" onPointerLeave="{{dragEnd}}" onPointerCancel="{{dragEnd}}" style="flex: none; touch-action: none">
+      <div aria-hidden="true" style="display: flex; justify-content: center; padding: 8px 0 4px"><span style="width: 36px; height: 5px; border-radius: 3px; background: var(--line-strong)"></span></div>
+
+      <sc-if value="{{closed}}" hint-placeholder-val="{{true}}">
+        <button class="bd-peek" type="button" ref="{{setPeek}}" onClick="{{peekClick}}" aria-expanded="false" aria-label="{{peekLabel}}" style="display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 0 16px 14px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer">
+          <span ref="{{setLatest}}" style="{{latestStyle}}">
+            <sc-if value="{{hasLatest}}" hint-placeholder-val="{{true}}">
+              <span style="display: flex; align-items: baseline; gap: 12px">
+                <span style="flex-grow: 1; min-width: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{latestName}}</span>
+                <span class="dk-num" style="flex: none; font-size: 16px; font-weight: 600; color: var(--text-strong)">{{latestAmt}}</span>
+              </span>
+            </sc-if>
+            <sc-if value="{{noLatest}}" hint-placeholder-val="{{false}}">
+              <span style="display: block; font-size: 16px; font-weight: 600; color: var(--muted)">No entries yet</span>
+            </sc-if>
+          </span>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{showListHead}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 0 8px 10px 16px; border-bottom: 1px solid var(--line)">
+          <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex-grow: 1">
+            <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong)">Entries</h2>
+            <span class="dk-num" style="font-size: 13px; color: var(--muted)">{{countLabel}} · {{total}}</span>
+          </div>
+          <button class="dk-btn dk-btn--ghost dk-btn--icon" type="button" onClick="{{closeSheet}}" autoFocus="{{yes}}" aria-label="Close entry list" title="Close" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text-2)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showEditHead}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 4px; padding: 0 8px 10px 4px; border-bottom: 1px solid var(--line)">
+          <button class="bd-btn" type="button" onClick="{{cancelEdit}}" style="flex: none; display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 10px 0 6px; border: 0; border-radius: 10px; background: transparent; color: var(--accent-text); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg>Entries</button>
+          <h2 style="flex-grow: 1; margin: 0; font-size: 17px; font-weight: 600; color: var(--text-strong); text-align: center">Entry <span class="dk-num">{{eNo}}</span></h2>
+          <button class="dk-btn dk-btn--ghost dk-btn--icon" type="button" onClick="{{closeSheet}}" aria-label="Close entry list" title="Close" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text-2)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button>
+        </div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{showList}}" hint-placeholder-val="{{false}}">
+      <div class="bd-list dk-scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <button class="bd-row" type="button" onClick="{{r.open}}" aria-label="Edit entry {{r.no}}, {{r.name}}, {{r.amount}}" style="{{r.style}}">
+            <span style="display: flex; align-items: baseline; gap: 8px; min-width: 0"><span style="font-size: 15px; font-weight: 500; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="{{r.envStyle}}">{{r.env}}</span></span>
+            <span class="dk-num" style="font-size: 15px; font-weight: 500; text-align: right; color: var(--text-strong)">{{r.amount}}</span>
+            <span style="font-size: 12px; color: var(--muted)"><span class="dk-num">{{r.no}}</span> · {{r.methodLabel}}</span>
+            <span style="font-size: 12px; text-align: right; color: var(--text-2)">{{r.fundLabel}}</span>
+            <sc-for list="{{r.lines}}" as="l" hint-placeholder-count="0">
+              <span style="grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-left: 2px; font-size: 13px; color: var(--text-2)"><span aria-hidden="true" style="{{l.dot}}"></span><span style="flex-grow: 1">{{l.fund}}</span><span class="dk-num" style="color: var(--muted)">{{l.amount}}</span></span>
+            </sc-for>
+          </button>
+        </sc-for>
+        <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; flex-grow: 1; padding: 40px 24px; text-align: center">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--text-strong)">No entries yet</h3>
+            <p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 1.5; color: var(--muted)">Type a giver, an amount and a fund, then tap Record.</p>
+          </div>
+        </sc-if>
+      </div>
+      <div style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 24px; border-top: 1px solid var(--line); background: var(--panel)">
+        <button class="bd-go" type="button" onClick="{{openSubmit}}" disabled="{{cantSubmit}}" style="{{submitStyle}}">Submit batch · {{total}}</button>
+        <span style="font-size: 12px; color: var(--muted); text-align: center">You can still reopen a submitted batch to fix an entry.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{editing}}" hint-placeholder-val="{{false}}">
+      <div class="bd-list dk-scroll" onKeyDown="{{onEditKey}}" style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 16px">
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Giver</span>
+          <select class="bd-f" value="{{dEnv}}" onChange="{{onEnv}}" style="width: 100%">
+            <option value="0412">Grace Chen 陳恩慈 · 0412</option><option value="0356">Grace Liu 劉雅恩 · 0356</option><option value="0388">David &amp; Mei Lin Wu · 0388</option><option value="0217">Samuel Ortega · 0217</option><option value="0144">Joseph Tan 陳約瑟 · 0144</option><option value="0620">Hannah Park · 0620</option><option value="0503">Esther Lam 林以斯帖 · 0503</option><option value="0275">Peter Ng · 0275</option><option value="0702">Anna Ho 何安娜 · 0702</option><option value="0703">Ben Lau 劉本 · 0703</option><option value="0704">Christine Yip 葉嘉欣 · 0704</option><option value="0705">Michael Kwok 郭明 · 0705</option><option value="0706">Rebecca Lin 林慧 · 0706</option><option value="0707">Timothy Cheung 張提摩太 · 0707</option><option value="0708">Sarah Lee · 0708</option><option value="0709">James Ho 何雅各 · 0709</option><option value="0710">Priya Nair · 0710</option><option value="0711">Jonathan Fung 馮約拿單 · 0711</option><option value="anon">Anonymous</option><option value="{{dNewVal}}" hidden="{{noNew}}">{{dNewLabel}}</option>
+          </select>
+        </label>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Method</span>
+            <select class="bd-f" value="{{dMethod}}" onChange="{{onMethod}}" style="width: 100%"><option>Cash</option><option>Check</option><option>Card</option><option>Online</option></select>
+          </label>
+          <sc-if value="{{isCheck}}" hint-placeholder-val="{{true}}">
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Check no.</span>
+              <input class="bd-f dk-num" value="{{dCheck}}" onChange="{{onCheck}}" inputmode="numeric" style="width: 100%">
+            </label>
+          </sc-if>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Amount</span>
+          <input class="bd-f dk-num" value="{{dTotal}}" onChange="{{onTotal}}" inputmode="decimal" style="width: 100%">
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">{{dFundsLabel}}</span>
+          <sc-for list="{{dLines}}" as="l" hint-placeholder-count="1">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 112px 44px; gap: 8px; align-items: center">
+              <label style="display: flex"><span style="position: absolute; left: -9999px">Fund</span><select class="bd-f" value="{{l.fund}}" onChange="{{l.onFund}}" style="width: 100%"><option>General Fund</option><option>Missions</option><option>Building Fund</option><option>Benevolence</option></select></label>
+              <label style="display: flex"><span style="position: absolute; left: -9999px">Amount for {{l.fund}}</span><input class="bd-f dk-num" value="{{l.amt}}" onChange="{{l.onAmt}}" inputmode="decimal" style="width: 100%; text-align: right"></label>
+              <sc-if value="{{l.canRemove}}" hint-placeholder-val="{{false}}"><button class="dk-btn dk-btn--ghost dk-btn--icon" type="button" onClick="{{l.remove}}" aria-label="Remove {{l.fund}}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"></path></svg></button></sc-if>
+              <sc-if value="{{l.noRemove}}" hint-placeholder-val="{{true}}"><span></span></sc-if>
+            </div>
+          </sc-for>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <button class="bd-btn" type="button" onClick="{{addLine}}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px; margin-left: -10px; border: 0; border-radius: 10px; background: transparent; color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Split into another fund</button>
+            <span style="flex-grow: 1"></span>
+            <span style="font-size: 13px; font-weight: 600; color: var(--err)">{{balLabel}}</span>
+          </div>
+        </div>
+      </div>
+      <div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 16px 24px; border-top: 1px solid var(--line); background: var(--panel)">
+        <button class="dk-btn dk-btn--danger" type="button" onClick="{{removeEntry}}" style="height: 44px">Delete</button>
+        <span style="flex-grow: 1"></span>
+        <button class="dk-btn dk-btn--secondary" type="button" onClick="{{cancelEdit}}" style="height: 44px">Cancel</button>
+        <button class="bd-go" type="button" onClick="{{saveEdit}}" disabled="{{cantSave}}" style="{{saveStyle}}">Save</button>
+      </div>
+    </sc-if>
+  </section>
+
+  <sc-if value="{{showUndo}}" hint-placeholder-val="{{false}}">
+    <div role="status" style="{{undoStyle}}">
+      <span style="flex-grow: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Recorded entry <span class="dk-num">{{undoNo}}</span></span>
+      <button type="button" onClick="{{undo}}" style="flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--inverse-text-strong); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Undo</button>
+    </div>
+  </sc-if>
+
+  <sc-for list="{{fly}}" as="f" hint-placeholder-count="0">
+    <span class="bd-fly" aria-hidden="true" style="{{f.style}}">{{f.text}}</span>
+  </sc-for>
+
+  <sc-if value="{{keyboard}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 25; height: 336px; display: flex; align-items: center; justify-content: center; border-top: 1px dashed var(--line-strong); background: var(--panel-2); color: var(--muted); font-size: 13px">iPhone keyboard · 336pt</div>
+  </sc-if>
+
+  <sc-if value="{{cfgOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; padding: 12px; box-sizing: border-box; background: rgba(15, 12, 24, 0.55)">
+      <div role="dialog" aria-modal="true" aria-labelledby="bd-ed" onKeyDown="{{onCfgKey}}" style="display: flex; flex-direction: column; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--text); overflow: hidden; box-shadow: var(--shadow-dialog); animation: bd-rise .25s ease">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 16px">
+          <h2 id="bd-ed" style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong)">Entry defaults</h2>
+          <span style="font-size: 14px; color: var(--muted)">Used when an entry doesn’t name a method or fund.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 20px 20px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span id="bd-ed-m" style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Method</span>
+            <div role="group" aria-labelledby="bd-ed-m" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2)">
+              <sc-for list="{{methodOpts}}" as="m" hint-placeholder-count="4">
+                <button type="button" onClick="{{m.set}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <label style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Fund</span>
+            <select class="bd-f" value="{{stickyFund}}" onChange="{{onStickyFund}}" style="width: 100%"><option>General Fund</option><option>Missions</option><option>Building Fund</option><option>Benevolence</option></select>
+          </label>
+        </div>
+        <div class="dk-dialog__actions" style="display: flex; padding: 14px 20px 20px; border-top: 1px solid var(--divider)">
+          <button class="dk-btn dk-btn--primary" type="button" onClick="{{closeCfg}}" autoFocus="{{yes}}" style="flex-grow: 1; height: 48px">Done</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{submitOpen}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; padding: 12px; box-sizing: border-box; background: rgba(15, 12, 24, 0.55)">
+      <div role="dialog" aria-modal="true" aria-labelledby="bd-sb" onKeyDown="{{onSubmitKey}}" style="display: flex; flex-direction: column; width: 100%; max-height: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--text); overflow: hidden; box-shadow: var(--shadow-dialog); animation: bd-rise .25s ease">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 14px">
+          <h2 id="bd-sb" style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong)">Submit this batch?</h2>
+          <span style="font-size: 14px; color: var(--muted)">{{name}} · {{dateLabel}}</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 20px 14px">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2)"><span style="font-size: 12px; color: var(--muted)">Donors</span><span class="dk-num" style="font-size: 18px; font-weight: 500; color: var(--text-strong)">{{donorCount}}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2)"><span style="font-size: 12px; color: var(--muted)">Entries</span><span class="dk-num" style="font-size: 18px; font-weight: 500; color: var(--text-strong)">{{count}}</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); min-width: 0"><span style="font-size: 12px; color: var(--muted)">Total</span><span class="dk-num" style="font-size: 15px; font-weight: 600; line-height: 22px; color: var(--text-strong); white-space: nowrap">{{total}}</span></div>
+        </div>
+        <sc-if value="{{hasAnon}}" hint-placeholder-val="{{false}}">
+          <span style="padding: 0 20px 12px; font-size: 13px; color: var(--muted)">{{anonNote}}</span>
+        </sc-if>
+        <div style="display: flex; flex-direction: column; padding: 0 20px; overflow-y: auto; border-top: 1px solid var(--divider)">
+          <sc-for list="{{fundRows}}" as="f" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 56px 104px; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--divider); font-size: 14px"><span style="color: var(--text-strong); font-weight: 500">{{f.fund}}</span><span class="dk-num" style="text-align: right; color: var(--muted)">{{f.gifts}}</span><span class="dk-num" style="text-align: right; color: var(--text-strong)">{{f.amount}}</span></div>
+          </sc-for>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 8px; padding: 12px 0 14px; font-size: 14px; font-weight: 600; color: var(--text-strong)"><span>Total</span><span class="dk-num" style="text-align: right">{{total}}</span></div>
+        </div>
+        <div class="dk-dialog__actions" style="display: flex; flex-direction: row; gap: 8px; padding: 14px 20px 20px; border-top: 1px solid var(--divider)">
+          <button class="dk-btn dk-btn--secondary" type="button" onClick="{{closeSubmit}}" style="flex: 1 1 0; min-width: 0; height: 48px">Keep entering</button>
+          <a class="dk-btn dk-btn--primary" href="#" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; height: 48px">Submit batch</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
 <script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/dist/preact.umd.js"></script>
 <script>
 
@@ -846,7 +1140,7 @@ html, body { height: 100%; }
     function DCLogic(p) { preact.Component.call(this, p); }
     DCLogic.prototype = Object.create(preact.Component.prototype);
     DCLogic.prototype.constructor = DCLogic;
-    DCLogic.prototype.render = function () { return renderNode(TREE, this.renderVals(), this); };
+    DCLogic.prototype.render = function () { return renderNode(this.constructor.__tree, this.renderVals(), this); };
     return DCLogic;
   })();
   window.DCLogic = DCLogic;
@@ -920,14 +1214,16 @@ html, body { height: 100%; }
     }
     return h.apply(null, [n.tag, props].concat(renderKids(n.kids, scope, comp)));
   }
-  var TREE;
-  window.dcMount = function (Component, props) {
-    var tpl = document.getElementById('dc-template');
-    var root = null;
-    for (var c = tpl.content.firstChild; c; c = c.nextSibling) if (c.nodeType === 1) { root = c; break; }
-    TREE = compile(root);
+  window.dcMount = function (Component, props, tplId) {
+    if (!Component.__tree) {
+      var tpl = document.getElementById(tplId || 'dc-template');
+      var root = null;
+      for (var c = tpl.content.firstChild; c; c = c.nextSibling) if (c.nodeType === 1) { root = c; break; }
+      Component.__tree = compile(root);
+    }
     preact.render(h(Component, props), document.getElementById('app'));
   };
+  window.dcUnmount = function () { preact.render(null, document.getElementById('app')); };
 })();
 
 </script>
@@ -1245,7 +1541,443 @@ class Component extends DCLogic {
   }
 }
 Component.prototype.__lk = function () { return '#'; };
-dcMount(Component, { embedded: true, theme: 'light', start: 'with entries', frame: 'desktop' });
+// Phones get the drawer layout; tablets and desktops keep the full screen.
+class PhoneComponent extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.people = [
+      { env: '0412', name: 'Grace Chen 陳恩慈' }, { env: '0356', name: 'Grace Liu 劉雅恩' },
+      { env: '0388', name: 'David & Mei Lin Wu' }, { env: '0217', name: 'Samuel Ortega' },
+      { env: '0144', name: 'Joseph Tan 陳約瑟' }, { env: '0620', name: 'Hannah Park' },
+      { env: '0503', name: 'Esther Lam 林以斯帖' }, { env: '0275', name: 'Peter Ng' }
+    ];
+    const g = (fund, amt) => [{ fund, amt }];
+    const common = [
+      { no: 35, env: '0356', name: 'Grace Liu 劉雅恩', method: 'Check', check: '2231', lines: g('General Fund', 80) },
+      { no: 34, env: '0503', name: 'Esther Lam 林以斯帖', method: 'Check', check: '3310', lines: g('General Fund', 100) },
+      { no: 33, env: '0620', name: 'Hannah Park', method: 'Cash', check: '', lines: g('General Fund', 60) },
+      { no: 32, env: '0217', name: 'Samuel Ortega', method: 'Cash', check: '', lines: g('Missions', 40) }
+    ];
+    const more = [['0702', 'Anna Ho 何安娜'], ['0703', 'Ben Lau 劉本'], ['0704', 'Christine Yip 葉嘉欣'], ['0705', 'Michael Kwok 郭明'], ['0706', 'Rebecca Lin 林慧'], ['0707', 'Timothy Cheung 張提摩太'], ['0708', 'Sarah Lee'], ['0709', 'James Ho 何雅各'], ['0710', 'Priya Nair'], ['0711', 'Jonathan Fung 馮約拿單'], ['0388', 'David & Mei Lin Wu'], ['0275', 'Peter Ng']];
+    more.forEach(([env, name]) => { if (!this.people.some((x) => x.env === env)) this.people.push({ env, name }); });
+    const amts = [100, 50, 200, 20, 300, 75, 150, 40, 500, 60, 250, 120, 80, 35, 1000, 45, 200, 100, 60, 150, 25, 300, 90, 100, 500, 70, 40, 200, 110, 30];
+    amts.push(5812 - amts.reduce((a, x) => a + x, 0));
+    const methods = ['Cash', 'Check', 'Online', 'Check', 'Cash', 'Check'];
+    const older = amts.map((amt, i) => {
+      const who = more[i % more.length], method = methods[i % methods.length];
+      const lines = i % 9 === 4 && amt >= 200 ? [{ fund: 'General Fund', amt: amt - 100 }, { fund: 'Missions', amt: 100 }] : [{ fund: i % 7 === 3 ? 'Missions' : (i % 11 === 6 ? 'Building Fund' : (i % 13 === 8 ? 'Benevolence' : 'General Fund')), amt }];
+      return { no: i + 1, env: who[0], name: who[1], method, check: method === 'Check' ? String(2000 + i * 37) : '', lines };
+    }).reverse();
+    const joseph = { no: 36, env: '0144', name: 'Joseph Tan 陳約瑟', method: 'Check', check: '881', lines: [{ fund: 'Building Fund', amt: 300 }, { fund: 'General Fund', amt: 200 }] };
+    const blank = this.props.start === 'empty';
+    this.state = {
+      q: blank ? '' : 'grace chen 100 chk 1047 general 75 missions 25',
+      stickyFund: 'General Fund', stickyMethod: 'Check',
+      rows: blank ? [] : [joseph].concat(common).concat(older),
+      edit: null, added: [], pick: 0, cfgOpen: false, submitOpen: false,
+      open: false, drag: 0, dragging: false, vvH: 0, vvTop: 0,
+      fly: null, flyGo: false, landing: false, justLanded: false, undo: null,
+      batchName: 'English Worship', batchDate: '2026-09-27', nameDraft: null, dateDraft: null, saveState: 'saved'
+    };
+    this.timers = [];
+    this.setRoot = (el) => { if (el) this.rootEl = el; };
+    this.setPeek = (el) => { this.peekEl = el || null; };
+    this.setLatest = (el) => { this.latestEl = el || null; };
+    this.fundColor = { 'General Fund': 'var(--fund-general)', 'Missions': 'var(--fund-missions)', 'Building Fund': 'var(--fund-building)', 'Benevolence': 'var(--fund-benevolence)' };
+  }
+  later(fn, ms) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
+  // Size the screen to the visual viewport, so the drawer rides on top of the iPhone keyboard instead of behind it.
+  componentDidMount() {
+    this.onViewport = () => {
+      const vv = window.visualViewport;
+      const h = Math.round(vv ? vv.height : window.innerHeight), top = Math.round(vv ? vv.offsetTop : 0);
+      if (h !== this.state.vvH || top !== this.state.vvTop) this.setState({ vvH: h, vvTop: top });
+    };
+    this.onViewport();
+    const vv = window.visualViewport;
+    if (vv) { vv.addEventListener('resize', this.onViewport); vv.addEventListener('scroll', this.onViewport); }
+    window.addEventListener('resize', this.onViewport);
+  }
+  componentWillUnmount() {
+    this.timers.forEach(clearTimeout); clearTimeout(this.saveTimer);
+    const vv = window.visualViewport;
+    if (vv) { vv.removeEventListener('resize', this.onViewport); vv.removeEventListener('scroll', this.onViewport); }
+    window.removeEventListener('resize', this.onViewport);
+  }
+  money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  sum(lines) { return lines.reduce((a, l) => a + (parseFloat(l.amt) || 0), 0); }
+  dot(fund, size) { const z = size || 8; return 'flex: none; display: inline-block; width: ' + z + 'px; height: ' + z + 'px; border-radius: 50%; background: ' + (this.fundColor[fund] || 'var(--muted)'); }
+  scale() { return 1; }
+  parse(q, added = this.state.added) {
+    const funds = { general: 'General Fund', missions: 'Missions', building: 'Building Fund', benevolence: 'Benevolence' };
+    const methods = { cash: 'Cash', card: 'Card', online: 'Online', chk: 'Check', check: 'Check' };
+    const w = q.trim().toLowerCase().replace(/\+/g, ' ').split(/\s+/).filter(Boolean);
+    const out = { method: null, check: null, person: null, sticky: {}, items: [], hits: [], rest: [] };
+    const rest = [];
+    for (let i = 0; i < w.length; i++) {
+      let t = w[i];
+      if (t[0] === '@') { t = t.slice(1); if (funds[t]) out.sticky.fund = funds[t]; if (methods[t]) out.sticky.method = methods[t]; continue; }
+      if (methods[t]) { out.method = methods[t]; if (out.method === 'Check' && /^\d+$/.test(w[i + 1] || '')) out.check = w[++i]; continue; }
+      if (funds[t]) { out.items.push({ f: funds[t] }); continue; }
+      if (t === 'anon' || t === 'anonymous') { out.person = { env: '', name: 'Anonymous', anon: true }; continue; }
+      const env = this.people.find((x) => x.env && x.env === t.replace('#', ''));
+      if (env) { out.person = env; continue; }
+      if (/^\$?\d+(\.\d{1,2})?$/.test(t)) { out.items.push({ n: parseFloat(t.replace('$', '')) }); continue; }
+      rest.push(t);
+    }
+    if (!out.person && rest.length) {
+      const hits = this.people.concat(added).filter((x) => rest.every((r) => x.name.toLowerCase().indexOf(r) >= 0));
+      out.person = hits.length === 1 ? hits[0] : null;
+      out.ambiguous = hits.length > 1;
+      out.hits = hits; out.rest = rest;
+    }
+    const lines = []; let total = null;
+    const it = out.items;
+    const isN = (x) => x && x.n !== undefined;
+    const off = isN(it[0]) && isN(it[1]) ? 1 : 0;
+    const tail = it.slice(off);
+    const amountFirst = tail.length >= 4 && tail.length % 2 === 0 && tail.every((x, i) => i % 2 === 0 ? isN(x) : !!x.f);
+    if (amountFirst) {
+      for (let i = 0; i < tail.length; i += 2) lines.push({ fund: tail[i + 1].f, amt: tail[i].n, explicit: true });
+      if (off) total = it[0].n;
+    }
+    for (let i = 0; !amountFirst && i < it.length; i++) {
+      if (it[i].f) {
+        const nx = it[i + 1];
+        if (nx && nx.n !== undefined) { lines.push({ fund: it[i].f, amt: nx.n, explicit: true }); i++; }
+        else lines.push({ fund: it[i].f, amt: null });
+      } else if (total === null) total = it[i].n;
+    }
+    const known = lines.reduce((a, l) => a + (l.amt || 0), 0);
+    if (total === null && lines.length && lines.every((l) => l.amt !== null)) total = known;
+    out.total = total;
+    if (total !== null) {
+      let rem = total - known;
+      const open = lines.find((l) => l.amt === null);
+      if (open) { open.amt = Math.max(rem, 0); open.rest = true; rem = 0; }
+      lines.filter((l) => l.amt === null).forEach((l) => { l.amt = 0; });
+      if (rem > 0.001) {
+        const fund = out.sticky.fund || this.state.stickyFund;
+        const same = lines.find((l) => l.fund === fund);
+        if (same) same.amt += rem; else lines.push({ fund, amt: rem, rest: true, carried: true });
+      }
+      out.over = rem < -0.001 ? -rem : 0;
+    }
+    out.lines = lines.reduce((acc, l) => { const m = acc.find((x) => x.fund === l.fund); if (m) { m.amt += l.amt; m.rest = m.rest && l.rest; } else acc.push(l); return acc; }, []).filter((l) => l.amt > 0.001 || lines.length === 1);
+    return out;
+  }
+  // Measure the preview chips before the entry clears, so the copies can fly from where the eye already is.
+  measure() {
+    const root = this.rootEl;
+    if (!root || !this.latestEl) return null;
+    const rr = root.getBoundingClientRect(), k = this.scale();
+    const at = (b) => ({ x: (b.left - rr.left) / k, y: (b.top - rr.top) / k, w: b.width / k, h: b.height / k });
+    const t = at(this.latestEl.getBoundingClientRect());
+    const els = Array.prototype.slice.call(root.querySelectorAll('[data-fly]')).filter((el) => el.getAttribute('data-fly') !== 'no');
+    let fi = 0;
+    return els.map((el, i) => {
+      const kind = el.getAttribute('data-fly'), b = at(el.getBoundingClientRect());
+      let tx = t.x, ty = t.y;
+      if (kind === 'amount') { tx = t.x + t.w - b.w * 0.8; }
+      if (kind === 'fund') { tx = t.x + 120 + fi * 24; fi++; }
+      return { kind, text: el.textContent, from: b, dx: tx - b.x, dy: ty - b.y, i, css: el.getAttribute('style') || '' };
+    });
+  }
+  reduced() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  record(q = this.state.q, added = this.state.added) {
+    const s = this.state;
+    const p = this.parse(q, added);
+    const next = { q: '' };
+    if (p.sticky.fund) next.stickyFund = p.sticky.fund;
+    if (p.sticky.method) next.stickyMethod = p.sticky.method;
+    const ok = p.person && p.total !== null && !p.over;
+    if (!ok) { if (p.sticky.fund || p.sticky.method) this.setState(next); return; }
+    const flight = s.open || this.reduced() ? null : this.measure();
+    const no = s.rows.reduce((m, r) => Math.max(m, r.no), 0) + 1;
+    next.rows = [{ no, env: p.person.env, name: p.person.name, anon: !!p.person.anon, isNew: !!p.person.isNew, method: p.method || s.stickyMethod, check: p.check || '', lines: p.lines.map((l) => ({ fund: l.fund, amt: l.amt })), fresh: true }].concat(s.rows.map((r) => ({ ...r, fresh: false })));
+    next.undo = null;
+    this.timers.forEach(clearTimeout); this.timers = [];
+    const land = () => {
+      this.setState({ fly: null, flyGo: false, landing: false, justLanded: true, undo: { no, q } });
+      this.later(() => this.setState({ justLanded: false }), 900);
+      this.later(() => this.setState({ undo: null }), 5000);
+    };
+    if (flight && flight.length) {
+      Object.assign(next, { fly: flight, flyGo: false, landing: true, justLanded: false });
+      this.setState(next);
+      this.later(() => this.setState({ flyGo: true }), 30);
+      this.later(land, 40 * flight.length + 520);
+    } else {
+      this.setState(next);
+      land();
+    }
+    this.markSaving();
+  }
+  undoLast() {
+    const u = this.state.undo;
+    if (!u) return;
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ rows: this.state.rows.filter((r) => r.no !== u.no), q: u.q, undo: null, justLanded: false });
+    this.markSaving();
+  }
+  applyChoice(c, others) {
+    const added = c.kind === 'new' ? this.state.added.concat([{ env: '', name: c.name, isNew: true }]) : this.state.added;
+    const q = ((c.kind === 'new' ? c.name.toLowerCase() : (c.kind === 'anon' ? 'anon' : (c.env || c.name.toLowerCase()))) + ' ' + others).trim();
+    this.setState({ added, q, pick: 0 });
+    this.record(q, added);
+  }
+  markSaving() {
+    this.setState({ saveState: 'saving', everSaved: true });
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => this.setState({ saveState: 'saved' }), 900);
+  }
+  commitName() {
+    const d = this.state.nameDraft;
+    if (d === null) return;
+    const v = d.trim();
+    this.setState({ nameDraft: null, batchName: v || this.state.batchName });
+    if (v && v !== this.state.batchName) this.markSaving();
+  }
+  commitDate() {
+    const d = this.state.dateDraft;
+    if (d === null) return;
+    this.setState({ dateDraft: null, batchDate: d || this.state.batchDate });
+    if (d && d !== this.state.batchDate) this.markSaving();
+  }
+  fmtDate(iso) {
+    const dt = new Date(iso + 'T12:00:00');
+    if (isNaN(dt)) return iso;
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== 2026 ? ', ' + dt.getFullYear() : '');
+  }
+  odo(total) {
+    const cents = Math.round(total * 100);
+    const ip = String(Math.floor(cents / 100)).padStart(7, '0'), fp = String(cents % 100).padStart(2, '0');
+    const firstSig = Math.min(ip.search(/[1-9]/) < 0 ? 6 : ip.search(/[1-9]/), 6);
+    const strip = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+    const out = [];
+    const digit = (d, hidden) => ({ text: strip, box: 'display: inline-block; height: 1.2em; overflow: hidden; width: ' + (hidden ? '0' : '0.6em'),
+      strip: 'display: block; white-space: pre-line; transform: translateY(-' + (parseInt(d, 10) * 1.2) + 'em)' });
+    const lit = (ch, hidden) => ({ text: ch, box: 'display: inline-block; height: 1.2em; overflow: hidden; width: ' + (hidden ? '0' : 'auto'), strip: 'display: block' });
+    for (let i = 0; i < 7; i++) {
+      out.push(digit(ip[i], i < firstSig));
+      if (i === 0 || i === 3) out.push(lit(',', i < firstSig));
+    }
+    out.push(lit('.', false)); out.push(digit(fp[0], false)); out.push(digit(fp[1], false));
+    return out;
+  }
+  startEdit(r) {
+    this.setState({ open: true, undo: null, edit: { no: r.no, env: r.anon ? 'anon' : (r.isNew ? 'new:' + r.name : r.env), method: r.method, check: r.check, total: this.sum(r.lines).toFixed(2), lines: r.lines.map((l) => ({ fund: l.fund, amt: l.amt.toFixed(2) })) } });
+  }
+  patch(fn) { const d = this.state.edit; this.setState({ edit: fn({ ...d, lines: d.lines.map((l) => ({ ...l })) }) }); }
+  balance(d) { return (parseFloat(d.total) || 0) - this.sum(d.lines); }
+  saveEdit() {
+    const d = this.state.edit;
+    if (!d || Math.abs(this.balance(d)) > 0.001) return;
+    const person = d.env === 'anon' ? { env: '', name: 'Anonymous', anon: true } : (d.env.indexOf('new:') === 0 ? { env: '', name: d.env.slice(4), isNew: true } : this.people.find((x) => x.env === d.env));
+    this.setState({ edit: null, rows: this.state.rows.map((r) => r.no !== d.no ? r : { ...r, env: person.env, name: person.name, anon: !!person.anon, isNew: !!person.isNew, method: d.method, check: d.method === 'Check' ? d.check : '', lines: d.lines.filter((l) => parseFloat(l.amt) > 0).map((l) => ({ fund: l.fund, amt: parseFloat(l.amt) })), fresh: false }) });
+    this.markSaving();
+  }
+  setOpen(open) {
+    this.setState({ open, edit: open ? this.state.edit : null, undo: open ? null : this.state.undo });
+    if (!open) this.later(() => { if (this.peekEl) this.peekEl.focus(); }, 30);
+  }
+  summary(rows) {
+    const donors = new Set(), by = {};
+    let anon = 0;
+    rows.forEach((r) => {
+      if (r.anon) anon++; else donors.add(r.env || 'n:' + r.name);
+      r.lines.forEach((l) => { const b = by[l.fund] || (by[l.fund] = { amt: 0, gifts: 0 }); b.amt += parseFloat(l.amt) || 0; b.gifts++; });
+    });
+    const fundRows = Object.keys(by).sort((a, b) => by[b].amt - by[a].amt).map((k) => ({ fund: k, gifts: String(by[k].gifts), amount: this.money(by[k].amt) }));
+    return { donorCount: String(donors.size), hasAnon: anon > 0, anonNote: 'Plus ' + anon + (anon === 1 ? ' anonymous gift' : ' anonymous gifts') + ', not counted as donors.', fundRows };
+  }
+  _rv() {
+    const s = this.state;
+    const p = this.parse(s.q);
+    const has = !!s.q.trim();
+    const total = s.rows.reduce((a, r) => a + this.sum(r.lines), 0);
+    const count = s.rows.length;
+    const kb = !!this.props.keyboard;
+    const open = !!s.open;
+    const m0 = (n) => '$' + (Math.abs(n - Math.round(n)) > 0.001 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const title = (ws) => ws.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(' ');
+    const others = () => s.q.trim().split(/\s+/).filter((t) => p.rest.indexOf(t.toLowerCase()) < 0).join(' ');
+    const ok = !!p.person && p.total !== null && !p.over;
+    const method = p.method || p.sticky.method || s.stickyMethod;
+
+    // Preview chips: one line under the field instead of three stacked panels.
+    const chip = 'display: inline-flex; align-items: baseline; gap: 6px; height: 30px; box-sizing: border-box; padding: 5px 10px; border-radius: 8px; font-size: 15px; line-height: 20px; white-space: nowrap; ';
+    const chips = [];
+    let errText = '';
+    if (has) {
+      if (p.person) chips.push({ fly: ok ? 'giver' : 'no', text: p.person.name, tag: p.person.anon ? '' : (p.person.isNew ? 'new' : '#' + p.person.env), style: chip + 'max-width: 100%; overflow: hidden; background: var(--accent-soft); color: var(--accent-text); font-weight: 600' });
+      else if (p.ambiguous) errText = p.hits.length + ' members match “' + p.rest.join(' ') + '”. Pick one.';
+      else if (p.rest.length) errText = 'No member named “' + p.rest.join(' ') + '”';
+      else chips.push({ fly: 'no', text: 'Giver?', tag: '', style: chip + 'border: 1px dashed var(--field-line); color: var(--muted)' });
+      if (p.total !== null) chips.push({ fly: ok ? 'amount' : 'no', text: this.money(p.total), tag: '', style: chip + 'background: var(--panel-2); color: var(--text-strong); font-weight: 600; font-variant-numeric: tabular-nums' });
+      else chips.push({ fly: 'no', text: 'Amount?', tag: '', style: chip + 'border: 1px dashed var(--field-line); color: var(--muted)' });
+      chips.push({ fly: 'no', text: method + (p.check ? ' ' + p.check : ''), tag: '', style: chip + 'color: var(--text-2); padding-left: 4px; padding-right: 4px' });
+      const multi = p.total !== null && p.lines.length > 1;
+      const fl = p.total !== null ? p.lines : [{ fund: p.sticky.fund || s.stickyFund, amt: 0 }];
+      fl.forEach((l) => chips.push({ fly: ok ? 'fund' : 'no', hasDot: true, dot: this.dot(l.fund), text: l.fund + (multi ? ' ' + m0(l.amt) : ''), tag: '', style: chip + 'align-items: center; border: 1px solid var(--line); color: ' + (p.total !== null ? 'var(--text-strong)' : 'var(--muted)') }));
+      if (p.over) errText = 'Funds are ' + m0(p.over) + ' over the amount';
+    }
+    chips.forEach((c) => { c.hasTag = !!c.tag; c.hasDot = !!c.hasDot; c.dot = c.dot || ''; });
+
+    const unknown = !p.person && !p.ambiguous && p.rest.length > 0;
+    const opts = p.ambiguous ? p.hits.map((h) => ({ kind: 'member', env: h.env, name: h.name, label: h.name + (h.env ? ' · ' + h.env : ' · new') }))
+      : (unknown ? [{ kind: 'new', name: title(p.rest), label: 'Add “' + title(p.rest) + '” as new member' }, { kind: 'anon', label: 'Record as anonymous' }] : []);
+    const pick = opts.length ? (((s.pick || 0) % opts.length) + opts.length) % opts.length : 0;
+    const choiceOn = 'display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer';
+    const choiceOff = 'display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer';
+    const choices = opts.map((o, i) => ({ label: o.label, on: i === pick, style: i === pick ? choiceOn : choiceOff, pick: () => this.applyChoice(o, others()) }));
+
+    // The field grows with what is typed: two lines minimum, five at most, then it scrolls.
+    const qRows = Math.max(2, Math.min(5, Math.ceil((s.q.length + 1) / 28)));
+
+    // Sheet: one surface, two snap points. Peek is 112pt; open leaves 48pt of the page showing.
+    const rootH = Math.max(360, s.vvH || window.innerHeight || 844);
+    const H = rootH - 48, PEEK = 68;
+    const base = open ? 0 : H - PEEK;
+    const ty = Math.max(0, Math.min(H - PEEK, base + (s.dragging ? s.drag : 0)));
+    const bottom = kb && !open ? 336 : 0;
+    const sheetStyle = 'position: absolute; left: 0; right: 0; bottom: ' + bottom + 'px; z-index: 21; height: ' + H + 'px; display: flex; flex-direction: column; box-sizing: border-box; border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0; background: var(--panel); box-shadow: var(--shadow-dialog); transform: translateY(' + ty + 'px); transition: ' + (s.dragging ? 'none' : 'transform .38s cubic-bezier(.32,.72,0,1), bottom .25s ease');
+
+    const latest = s.rows[0];
+    const latestSub = latest ? (latest.method + (latest.check ? ' ' + latest.check : '') + ' · ' + latest.lines.map((l) => l.fund + (latest.lines.length > 1 ? ' ' + m0(l.amt) : '')).join(', ')) : '';
+    const latestStyle = 'display: flex; flex-direction: column; gap: 2px; margin: 0 -8px; padding: 4px 8px; border-radius: 10px; transition: opacity .2s; opacity: ' + (s.landing ? 0 : 1) + (s.justLanded ? '; animation: bd-land .9s ease-out, bd-pop .35s ease-out' : '');
+
+    const flyItems = (s.fly || []).map((f) => ({
+      text: f.text,
+      style: f.css + '; position: absolute; left: ' + f.from.x + 'px; top: ' + f.from.y + 'px; margin: 0; transform: ' + (s.flyGo ? 'translate(' + f.dx + 'px, ' + f.dy + 'px) scale(.8)' : 'none') + '; opacity: ' + (s.flyGo ? 0.15 : 1) + '; transition: transform .46s cubic-bezier(.5,0,.2,1) ' + (f.i * 40) + 'ms, opacity .2s ease ' + (300 + f.i * 40) + 'ms'
+    }));
+
+    const d = s.edit;
+    const bal = d ? this.balance(d) : 0;
+    const rows = s.rows.map((r) => {
+      const isSplit = r.lines.length > 1;
+      return {
+        no: String(r.no).padStart(3, '0'), env: r.isNew ? 'new member' : (r.env ? '#' + r.env : ''), name: r.name,
+        envStyle: r.isNew ? 'flex: none; font-size: 11px; color: var(--accent-text); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; white-space: nowrap' : 'flex: none; font-family: var(--font-mono); font-size: 12px; color: var(--muted)',
+        methodLabel: r.method + (r.check ? ' ' + r.check : ''),
+        fundLabel: isSplit ? r.lines.length + ' funds' : r.lines[0].fund,
+        amount: this.money(this.sum(r.lines)),
+        lines: isSplit ? r.lines.map((l) => ({ fund: l.fund, amount: this.money(l.amt), dot: this.dot(l.fund, 7) })) : [],
+        style: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: baseline; flex: none; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--divider); text-align: left; font: inherit; color: inherit; cursor: pointer; background: ' + (r.fresh ? 'var(--accent-soft)' : 'transparent'),
+        open: () => this.startEdit(r)
+      };
+    });
+
+    const peekLabel = latest ? 'Show all ' + count + ' entries. Latest: ' + latest.name + ', ' + this.money(this.sum(latest.lines)) : 'Show entries. No entries yet';
+    const undoBottom = (kb ? 336 : 0) + PEEK + 12;
+
+    return {
+      setRoot: this.setRoot, setPeek: this.setPeek, setLatest: this.setLatest,
+      rootStyle: 'position: fixed; left: 0; right: 0; top: ' + (s.vvTop || 0) + 'px; height: ' + rootH + 'px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-sans)',
+      q: s.q, qRows, noQ: !has,
+      onQ: (e) => this.setState({ q: e.target.value, pick: 0 }),
+      onKey: (e) => {
+        if (opts.length && ((e.key === 'Tab' && !e.shiftKey) || e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); this.setState({ pick: pick + (e.key === 'ArrowUp' ? -1 : 1) }); return; }
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (opts.length) this.applyChoice(opts[pick], others()); else this.record(); }
+        if (e.key === 'ArrowUp' && !s.q && s.rows.length) { e.preventDefault(); this.startEdit(s.rows[0]); }
+      },
+      chips, hasErr: !!errText, errText, whoChoices: opts.length > 0, choices,
+      record: () => this.record(), cantRecord: !ok,
+      recordStyle: 'flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; ' + (ok ? 'background: var(--accent); color: var(--on-accent); cursor: pointer' : 'background: var(--line); color: var(--muted); cursor: not-allowed'),
+      defaultsLabel: s.stickyMethod + ' · ' + s.stickyFund,
+      showExample: count === 0 && !has,
+      tryExample: () => this.setState({ q: 'grace chen 100 chk 1047 general' }),
+
+      open, closed: !open, keyboard: kb, sheetStyle, sheetRole: open ? 'dialog' : 'region',
+      showListHead: open && !d, showList: open && !d, showEditHead: open && !!d, editing: open && !!d,
+      peekClick: () => { if (this.dragMoved) { this.dragMoved = false; return; } this.setOpen(true); },
+      closeSheet: () => this.setOpen(false),
+      onSheetKey: (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); if (d) this.setState({ edit: null }); else this.setOpen(false); } },
+      dragStart: (e) => { this.dragY0 = e.clientY; this.dragMoved = false; this.k = this.scale(); this.setState({ dragging: true, drag: 0 }); },
+      dragMove: (e) => { if (this.dragY0 == null) return; const dy = (e.clientY - this.dragY0) / (this.k || 1); if (Math.abs(dy) > 6) this.dragMoved = true; this.setState({ drag: dy }); },
+      dragEnd: () => {
+        if (this.dragY0 == null) return;
+        const dy = this.state.drag; this.dragY0 = null;
+        let nextOpen = open;
+        if (this.dragMoved) { if (!open && dy < -48) nextOpen = true; if (open && dy > 96) nextOpen = false; }
+        this.setState({ dragging: false, drag: 0 });
+        if (nextOpen !== open) this.setOpen(nextOpen);
+      },
+      peekLabel, peekKicker: latest ? 'Latest · ' + String(latest.no).padStart(3, '0') : 'Entries',
+      hasLatest: !!latest, noLatest: !latest, latestStyle,
+      latestName: latest ? latest.name : '', latestAmt: latest ? this.money(this.sum(latest.lines)) : '', latestSub,
+      odo: this.odo(total), fly: flyItems,
+
+      showUndo: !!s.undo && !open, undoNo: s.undo ? String(s.undo.no).padStart(3, '0') : '', undo: () => this.undoLast(),
+      undoStyle: 'position: absolute; left: 16px; right: 16px; bottom: ' + undoBottom + 'px; z-index: 22; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 6px 0 16px; box-sizing: border-box; border-radius: 12px; background: var(--inverse-panel); color: var(--inverse-text-strong); font-size: 14px; box-shadow: var(--shadow-pop); animation: bd-rise .22s ease',
+
+      rows, count, total: this.money(total), yes: true, noRows: count === 0,
+      countLabel: count === 0 ? 'No entries' : (count === 1 ? '1 entry' : count + ' entries'),
+
+      eNo: d ? String(d.no).padStart(3, '0') : '',
+      dEnv: d && d.env, dMethod: d && d.method, dCheck: d && d.check, dTotal: d && d.total,
+      dNewVal: d && d.env.indexOf('new:') === 0 ? d.env : 'new:', dNewLabel: d && d.env.indexOf('new:') === 0 ? d.env.slice(4) + ' · new member' : '', noNew: !(d && d.env.indexOf('new:') === 0),
+      isCheck: !!d && d.method === 'Check',
+      onEnv: (e) => this.patch((x) => ({ ...x, env: e.target.value })),
+      onMethod: (e) => this.patch((x) => ({ ...x, method: e.target.value })),
+      onCheck: (e) => this.patch((x) => ({ ...x, check: e.target.value })),
+      onTotal: (e) => this.patch((x) => { if (x.lines.length === 1) x.lines[0].amt = e.target.value; return { ...x, total: e.target.value }; }),
+      dFundsLabel: d && d.lines.length > 1 ? 'Funds' : 'Fund',
+      dLines: d ? d.lines.map((l, i) => ({
+        fund: l.fund, amt: l.amt, canRemove: d.lines.length > 1, noRemove: d.lines.length < 2,
+        onFund: (e) => this.patch((x) => { x.lines[i].fund = e.target.value; return x; }),
+        onAmt: (e) => this.patch((x) => { x.lines[i].amt = e.target.value; if (x.lines.length === 1) x.total = e.target.value; return x; }),
+        remove: () => this.patch((x) => { if (x.lines.length > 1) x.lines.splice(i, 1); return x; })
+      })) : [],
+      addLine: () => this.patch((x) => { const r0 = this.balance(x); x.lines.push({ fund: x.lines.some((l) => l.fund === 'Missions') ? 'Building Fund' : 'Missions', amt: (r0 > 0 ? r0 : 0).toFixed(2) }); return x; }),
+      balLabel: !d || Math.abs(bal) < 0.001 ? '' : (bal > 0 ? this.money(bal) + ' left' : this.money(-bal) + ' over'),
+      cantSave: Math.abs(bal) > 0.001,
+      saveStyle: 'height: 44px; padding: 0 20px; border: 0; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 600; ' + (Math.abs(bal) > 0.001 ? 'background: var(--line); color: var(--muted); cursor: not-allowed' : 'background: var(--accent); color: var(--on-accent); cursor: pointer'),
+      onEditKey: (e) => { if (e.key === 'Enter' && e.target.tagName !== 'SELECT') { e.preventDefault(); this.saveEdit(); } },
+      saveEdit: () => this.saveEdit(), cancelEdit: () => this.setState({ edit: null }),
+      removeEntry: () => { this.setState({ edit: null, rows: s.rows.filter((x) => !d || x.no !== d.no) }); this.markSaving(); },
+
+      cfgOpen: !!s.cfgOpen, openCfg: () => this.setState({ cfgOpen: true }), closeCfg: () => this.setState({ cfgOpen: false }),
+      onCfgKey: (e) => { if (e.key === 'Escape') this.setState({ cfgOpen: false }); },
+      stickyFund: s.stickyFund, onStickyFund: (e) => this.setState({ stickyFund: e.target.value }),
+      methodOpts: ['Cash', 'Check', 'Card', 'Online'].map((m) => ({ label: m, on: s.stickyMethod === m, set: () => this.setState({ stickyMethod: m }),
+        style: 'height: 40px; border: 0; border-radius: 9px; font: inherit; font-size: 14px; cursor: pointer; ' + (s.stickyMethod === m ? 'background: var(--panel); color: var(--text-strong); font-weight: 600; box-shadow: var(--shadow-xs), 0 0 0 1px var(--line)' : 'background: transparent; color: var(--text-2)') })),
+
+      name: s.batchName, nameView: s.nameDraft === null, nameEdit: s.nameDraft !== null, nameDraft: s.nameDraft || '',
+      editName: () => this.setState({ nameDraft: s.batchName }),
+      onNameDraft: (e) => this.setState({ nameDraft: e.target.value }),
+      commitName: () => this.commitName(), onNameKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.commitName(); } if (e.key === 'Escape') this.setState({ nameDraft: null }); },
+      dateLabel: this.fmtDate(s.batchDate), dateView: s.dateDraft === null, dateEdit: s.dateDraft !== null, dateDraft: s.dateDraft || '',
+      editDate: () => this.setState({ dateDraft: s.batchDate }),
+      onDateDraft: (e) => this.setState({ dateDraft: e.target.value }),
+      commitDate: () => this.commitDate(), onDateKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.commitDate(); } if (e.key === 'Escape') this.setState({ dateDraft: null }); },
+
+      submitOpen: !!s.submitOpen, cantSubmit: !count,
+      openSubmit: () => this.setState({ submitOpen: true }), closeSubmit: () => this.setState({ submitOpen: false }),
+      onSubmitKey: (e) => { if (e.key === 'Escape') this.setState({ submitOpen: false }); },
+      submitStyle: 'display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; border: 0; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 600; ' + (count ? 'background: var(--accent); color: var(--on-accent); cursor: pointer' : 'background: var(--line); color: var(--muted); cursor: not-allowed'),
+      ...this.summary(s.rows),
+
+      saving: s.saveState === 'saving', saved: s.saveState === 'saved' && !(count === 0 && !s.everSaved),
+      statusLabel: s.saveState === 'saving' ? 'Saving…' : (count === 0 && !s.everSaved ? '' : 'Saved'),
+      statusStyle: 'flex: none; display: flex; align-items: center; gap: 4px; font-size: 12px; color: ' + (s.saveState === 'saving' || (count === 0 && !s.everSaved) ? 'var(--muted)' : 'var(--ok)')
+    };
+  }
+  renderVals() {
+    return Object.assign(this._rv(), { themeName: this.props.theme ?? 'light' });
+  }
+}
+PhoneComponent.prototype.__lk = function () { return '#'; };
+(function () {
+  var phone = window.matchMedia('(max-width: 640px)');
+  function mount() {
+    dcUnmount();
+    if (phone.matches) dcMount(PhoneComponent, { theme: 'light', start: 'with entries' }, 'dc-template-phone');
+    else dcMount(Component, { embedded: true, theme: 'light', start: 'with entries', frame: 'desktop' }, 'dc-template');
+  }
+  if (phone.addEventListener) phone.addEventListener('change', mount); else phone.addListener(mount);
+  mount();
+})();
 </script>
 </body>
 </html>
