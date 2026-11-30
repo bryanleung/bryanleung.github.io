@@ -8,749 +8,1244 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Figtree:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
+/* Dusk — generated from tokens.json */
+:root, [data-theme="light"] {
+  --dusk-50: #F4F6FA;
+  --dusk-100: #E4EAF4;
+  --dusk-200: #C9D5EA;
+  --dusk-300: #A3BBEA;
+  --dusk-400: #7A95CB;
+  --dusk-500: #5874AD;
+  --dusk-600: #34528A;
+  --dusk-700: #2A4270;
+  --dusk-800: #223558;
+  --dusk-900: #1D2C48;
+  --dusk-950: #1B2438;
+  --peach-50: #FEF7F2;
+  --peach-100: #FCEBDD;
+  --peach-200: #F9DCC6;
+  --peach-300: #F5C8A8;
+  --peach-400: #F0B38C;
+  --peach-500: #E0936A;
+  --peach-600: #C2744D;
+  --peach-700: #8C4C30;
+  --peach-800: #6E3C27;
+  --peach-900: #53301F;
+  --peach-950: #2E1A12;
+  --stone-50: #F7F4EF;
+  --stone-100: #EFEBE4;
+  --stone-200: #E7E2DA;
+  --stone-300: #D2CDC6;
+  --stone-400: #A4A3A3;
+  --stone-500: #7E8290;
+  --stone-600: #626A7A;
+  --stone-700: #4A5163;
+  --stone-800: #323A4D;
+  --stone-900: #232B3E;
+  --stone-950: #161C2B;
+  --bg: #F7F4EF;
+  --panel: #FFFFFF;
+  --panel-2: #FBF9F6;
+  --raise: #EEF2F8;
+  --fresh: #F4F6FA;
+  --field: #FFFFFF;
+  --field-line: #D2CDC6;
+  --line: #E7E2DA;
+  --line-strong: #A4A3A3;
+  --divider: #EFEBE4;
+  --accent: var(--dusk-600);
+  --accent-dim: #5874AD;
+  --accent-text: var(--dusk-700);
+  --accent-soft: var(--dusk-100);
+  --accent-soft-hover: #D5DFEF;
+  --accent-line: var(--dusk-300);
+  --on-accent: #FFFFFF;
+  --on-accent-line: rgba(255,255,255,0.5);
+  --text-strong: #161C2B;
+  --text: #232B3E;
+  --text-2: #4A5163;
+  --muted: #626A7A;
+  --disabled: #A4A3A3;
+  --ok: #2E7D57;
+  --ok-strong: #256848;
+  --ok-soft: #E3F1EA;
+  --warn: #8F5409;
+  --warn-text: #6B4A0F;
+  --warn-soft: #FBF2DF;
+  --warn-line: #E6CB95;
+  --err: #B3432B;
+  --err-soft: #FBEDE9;
+  --err-line: #E7B8AB;
+  --info: var(--accent-text);
+  --checkout: #8A5A2B;
+  --checkout-soft: #F4EADD;
+  --checkout-line: #DDC3A3;
+  --checkout-text: #6E4520;
+  --on-checkout: #FFFFFF;
+  --inverse-panel: #1B2438;
+  --inverse-line: #2A3550;
+  --inverse-field-line: #46526C;
+  --inverse-muted: #A9B3C6;
+  --inverse-text-2: #D2D8E4;
+  --inverse-text-strong: #FFFFFF;
+  --inverse-accent-soft: #34528A;
+  --inverse-raise: #263454;
+  --fund-general: var(--dusk-600);
+  --fund-missions: var(--dusk-400);
+  --fund-building: var(--stone-400);
+  --fund-benevolence: var(--dusk-900);
+  --series-1: #2F5BAE;
+  --series-2: #B9772E;
+  --gratitude: var(--peach-400);
+  --gratitude-soft: var(--peach-100);
+  --gratitude-text: var(--peach-700);
+  --on-gratitude: var(--dusk-950);
+  --shadow-xs: 0 1px 2px rgba(22,28,43,0.12);
+  --shadow-card: 0 1px 2px rgba(15,27,61,0.08), 0 4px 12px rgba(15,27,61,0.06);
+  --shadow-pop: 0 8px 24px -8px rgba(22,28,43,0.3);
+  --shadow-dialog: 0 24px 48px -12px rgba(22,28,43,0.35);
+}
+[data-theme="dark"] {
+  --bg: #10151F;
+  --panel: #172031;
+  --panel-2: #131A28;
+  --raise: #1D2C48;
+  --fresh: #1A2640;
+  --field: #10151F;
+  --field-line: #323A4D;
+  --line: #232B3E;
+  --line-strong: #4A5163;
+  --divider: #1B2438;
+  --accent: var(--dusk-300);
+  --accent-dim: #7A95CB;
+  --accent-text: #C9D5EA;
+  --accent-soft: #223558;
+  --accent-soft-hover: #2A4270;
+  --accent-line: var(--dusk-600);
+  --on-accent: var(--dusk-950);
+  --on-accent-line: rgba(27,36,56,0.35);
+  --text-strong: #F7F4EF;
+  --text: #EFEBE4;
+  --text-2: #D2CDC6;
+  --muted: #A4A3A3;
+  --disabled: #7E8290;
+  --ok: #6FCF97;
+  --ok-strong: #6FCF97;
+  --ok-soft: #173326;
+  --warn: #E8B260;
+  --warn-text: #E6CB95;
+  --warn-soft: #33291A;
+  --warn-line: #5C4A2A;
+  --err: #FF9D85;
+  --err-soft: #3A1F1A;
+  --err-line: #5A2E25;
+  --info: var(--accent-text);
+  --checkout: #D9AE7E;
+  --checkout-soft: #352A1E;
+  --checkout-line: #5C4630;
+  --checkout-text: #E8C9A4;
+  --on-checkout: var(--dusk-950);
+  --fund-general: var(--dusk-300);
+  --fund-missions: var(--dusk-500);
+  --fund-building: var(--stone-300);
+  --fund-benevolence: var(--dusk-600);
+  --series-1: #5F86D4;
+  --series-2: #C47E33;
+  --gratitude: var(--peach-400);
+  --gratitude-soft: #3A2A22;
+  --gratitude-text: var(--peach-300);
+  --on-gratitude: var(--dusk-950);
+}
 :root {
-  --bg:#F7F4EF; --field:#FFFFFF; --panel:#FFFFFF; --panel-2:#FBF9F6; --line:#E7E2DA; --divider:#EFEBE4; --raise:#EEF2F8;
-  --accent-soft:#E4EAF4; --accent-line:#A3BBEA; --field-line:#D2CDC6; --accent:#34528A; --accent-text:#2A4270;
-  --muted:#626A7A; --text-2:#4A5163; --text:#232B3E; --text-strong:#161C2B; --on-accent:#FFFFFF;
-  --ok:#2E7D57; --err:#B3432B; --err-line:#E7B8AB; --err-soft:#FBEDE9;
-  color-scheme: light;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --control-xs: 32px;
+  --control-sm: 36px;
+  --control-md: 44px;
+  --control-lg: 48px;
+  --sidebar-width: 232px;
+  --bp-phone: 640px;
+  --bp-tablet: 1100px;
+  --font-sans: Figtree, "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Newsreader, "Noto Serif TC", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-tc-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-tc-serif: "Noto Serif TC", "Songti TC", serif;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
-body { font-family: 'Figtree', 'Noto Sans TC', system-ui, sans-serif; background: var(--bg); color: var(--text); }
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; }
-a { color: var(--text-2); text-decoration: none; }
-a:hover { color: var(--text-strong); }
-svg { flex: none; }
-.sr { position: absolute; left: -9999px; }
-.num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-::selection { background: var(--accent-soft); color: var(--text-strong); }
-input { caret-color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.type-auth-title { font-family: var(--font-sans); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+.type-page-title { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+.type-dialog-title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 600; }
+.type-section-title { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; }
+.type-card-title { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.type-body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.type-body-sm { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.type-label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.type-caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.type-overline { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; }
+.type-num { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
+.type-amount-xl { font-family: var(--font-sans); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -0.035em; }
+.type-display { font-family: var(--font-serif); font-size: 34px; line-height: 38px; font-weight: 400; }
+.type-title { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 700; }
+.type-heading { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
+.type-body-tc { font-family: var(--font-tc-sans); font-size: 15px; line-height: 26px; font-weight: 400; }
+.type-verse { font-family: var(--font-serif); font-size: 15px; line-height: 22px; font-weight: 400; font-style: italic; }
 
-.app { display: flex; height: 100vh; min-height: 640px; }
-.sb { --panel:#1B2438; --line:#2A3550; --field-line:#46526C; --muted:#A9B3C6; --text-2:#D2D8E4; --text-strong:#FFFFFF; --accent-soft:#34528A; --accent-text:#FFFFFF; --raise:#263454;
-  display: flex; flex-direction: column; gap: 24px; flex: none; width: 232px; padding: 20px 16px; background: var(--panel); border-right: 1px solid var(--line); }
-.sb-brand { display: flex; align-items: center; gap: 12px; min-height: 48px; }
-.sb-logo { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 10px; color: var(--muted); border: 1px dashed var(--field-line); }
-.sb-name { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text-strong); }
-.sb nav { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
-.sb-a { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 10px; font-size: 15px; color: var(--text-2); font-weight: 500; }
-.sb-a:hover { background: var(--raise); color: var(--text-strong); }
-.sb-a[aria-current] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
-.sb-me { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
-.sb-me:hover { background: var(--raise); }
-.avatar { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600; flex: none; }
+</style>
+<style>
+/* Dusk components — class-based, built only on tokens.css variables.
+   Load after tokens.css. Every class starts with dk- so it never collides with screen markup. */
 
-main { flex: 1 1 0; min-width: 0; overflow-y: auto; }
-.pg { height: 100%; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 20px; }
-.head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; row-gap: 8px; }
-.back { display: flex; align-items: center; justify-content: center; width: 36px; height: 44px; margin-left: -10px; border-radius: 8px; }
-.back:hover { background: var(--raise); }
-.ttls { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-.ttl { display: flex; align-items: center; gap: 8px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 8px; background: transparent; }
-.ttl:hover { background: var(--raise); }
-.ttl .pen { opacity: 0; color: var(--muted); transition: opacity .15s; }
-.ttl:hover .pen, .ttl:focus-visible .pen { opacity: 1; }
-.ttl.name { height: 30px; color: var(--text-strong); font-size: 19px; font-weight: 600; cursor: text; }
-.ttl.date { height: 24px; gap: 6px; border-radius: 6px; color: var(--muted); font-size: 13px; }
-.inl { padding: 0 10px; margin-left: -8px; background: var(--field); border: 1px solid var(--accent); border-radius: 8px; color: var(--text-strong); outline: 0; box-shadow: 0 0 0 3px var(--accent-soft); }
-.grow { flex-grow: 1; }
-.htot { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding-right: 8px; }
-.odo { display: flex; align-items: flex-start; height: 1.2em; overflow: hidden; font-size: 28px; font-weight: 600; line-height: 1.2em; letter-spacing: -0.01em; color: var(--text-strong); }
-.odo > span { display: inline-block; height: 1.2em; overflow: hidden; }
-.odo .strip { display: block; white-space: pre-line; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.status { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ok); }
-.status.wait { color: var(--muted); }
-.spin { animation: spin .8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .odo .strip { transition: none; } .spin { animation: none; } }
+/* ---------- Theme roots ---------- */
+[data-theme] { color: var(--text); font-family: var(--font-sans); --control-radius: var(--radius-md); --control-radius-sm: var(--radius-sm); }
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+/* The member giving app sets data-product="giving": softer radii, same colors. */
+[data-product="giving"] { --control-radius: var(--radius-lg); --control-radius-sm: var(--radius-md); }
+[data-theme] ::selection { background: var(--accent-soft); color: var(--text-strong); }
+[data-theme] input, [data-theme] textarea { caret-color: var(--accent); }
 
-.go { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; background: var(--accent); color: var(--on-accent); }
-.go:hover { background: var(--accent-text); }
-.go:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
-.btn { height: 36px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; }
-.btn:hover { background: var(--line); }
-.btn.soft { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-text); font-weight: 500; }
-.btn.del { border-color: var(--err-line); color: var(--err); }
-.btn.del:hover { background: var(--err-soft); }
-.f { height: 34px; min-width: 0; width: 100%; padding: 0 10px; background: var(--field); border: 1px solid var(--field-line); border-radius: 8px; color: var(--text-strong); font-size: 14px; outline: 0; }
-.f:focus { border-color: var(--accent); }
-
-.entry { flex: none; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; overflow: hidden; }
-.entry label.q { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 12px 0 20px; }
-.entry input.q { flex-grow: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-strong); font-size: 19px; }
-.entry input.q::placeholder { color: #8A909C; }
-.icon { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); }
-.icon:hover { background: var(--line); color: var(--text-strong); }
-.preview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr) minmax(0, 1.2fr); border-top: 1px solid var(--line); background: var(--panel-2); }
-.preview > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 14px; min-width: 0; }
-.preview > div + div { border-left: 1px solid var(--line); }
-.lbl { font-size: 12px; color: var(--muted); }
-.sub { font-size: 13px; color: var(--muted); }
-.wl { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.who { font-size: 20px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-strong); }
-.who.idle { color: var(--muted); font-weight: 400; }
-.who.bad { color: var(--err); }
-.wtag { flex: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); }
-.wtag.new { font-family: inherit; font-size: 12px; color: var(--accent-text); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
-.amt { font-size: 20px; font-weight: 500; line-height: 1.25; color: var(--text-strong); }
-.amt.idle { color: var(--muted); }
-.fwrap { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 2px; line-height: 1.25; font-size: 20px; }
-.fwrap.multi { font-size: 16px; }
-.fi { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.fi .n { color: var(--text-strong); font-weight: 500; }
-.fi .n.idle { color: var(--muted); font-weight: 400; }
-.fi .a { font-size: .88em; color: var(--text-2); }
-.ferr { font-size: 13px; font-weight: 600; color: var(--err); }
-.picks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px; }
-.choice { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; }
-.choice:hover { background: var(--line); }
-.choice[aria-pressed="true"] { padding-right: 6px; border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
-.picks .hint { font-size: 12px; color: var(--muted); margin-left: 2px; }
-.key { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-2); padding: 2px 6px; border: 1px solid var(--field-line); border-radius: 5px; background: var(--panel); }
-.key.sm { font-size: 10px; padding: 1px 5px; }
-
-.list { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-y: auto; flex-grow: 1; min-height: 240px; scrollbar-width: thin; scrollbar-color: var(--field-line) transparent; }
-.cols { display: grid; grid-template-columns: 40px minmax(0, 1fr) 130px 170px 100px; gap: 12px; align-items: center; }
-.lh { position: sticky; top: 0; z-index: 1; flex: none; padding: 10px 20px; font-size: 12px; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line); }
-.rw { position: relative; flex: none; }
-.r { display: flex; flex-direction: column; flex: none; width: 100%; padding: 0 20px; border: 0; border-bottom: 1px solid var(--divider); text-align: left; background: transparent; }
-.r:hover { background: var(--raise); }
-.r.open { padding-bottom: 10px; }
-.r.fresh { background: var(--accent-soft); }
-.r .cols { height: 44px; }
-.r .cols.ln { height: 24px; }
-.r .no { font-size: 13px; color: var(--muted); }
-.r .nm { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.r .nm b { font-weight: 400; font-size: 15px; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.r .env { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-.r .env.new { font-family: inherit; color: var(--accent-text); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
-.r .t2 { font-size: 14px; color: var(--text-2); }
-.r .ra { font-size: 14px; text-align: right; color: var(--text-strong); }
-.r .ln .t2 { font-size: 13px; padding-left: 20px; }
-.r .ln .ra { font-size: 13px; color: var(--muted); }
-.tg { position: absolute; top: 8px; right: 126px; display: flex; align-items: center; gap: 6px; width: 176px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: var(--text-2); font-size: 14px; text-align: left; }
-.tg:hover { background: var(--line); }
-.tg svg { transition: transform .15s; }
-.tg[aria-expanded="true"] svg { transform: rotate(90deg); }
-.ed { display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 14px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--accent); flex: none; }
-.ed .g { display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 110px 120px 32px; gap: 8px; align-items: center; }
-.ed .fl-l { font-size: 12px; color: var(--muted); text-align: right; }
-.ed .x { display: flex; align-items: center; justify-content: center; width: 32px; height: 34px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
-.ed .x:hover { background: var(--line); }
-.ed .add { justify-self: start; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px; background: transparent; color: var(--accent-text); font-size: 13px; font-weight: 500; }
-.ed .add:hover { background: var(--line); }
-.ed .acts { display: flex; align-items: center; gap: 8px; padding-top: 6px; padding-left: 48px; border-top: 1px solid var(--line); flex-wrap: wrap; }
-.ed .acts .go, .ed .acts .btn { height: 34px; font-size: 13px; border-radius: 8px; }
-.ed .del2 { height: 34px; padding: 0 10px; margin-left: -10px; border: 0; border-radius: 8px; background: transparent; color: var(--err); font-size: 13px; }
-.ed .del2:hover { background: var(--err-soft); }
-.ed .ehint { flex-grow: 1; font-size: 12px; color: var(--muted); }
-.bal { font-size: 12px; font-weight: 600; text-align: right; color: var(--err); }
-.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; flex-grow: 1; padding: 40px 24px; text-align: center; }
-.empty h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--text-strong); }
-.empty p { margin: 0; max-width: 380px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-
-.scrim { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 12, 24, .55); }
-.dlg { display: flex; flex-direction: column; width: 480px; max-width: 100%; max-height: 100%; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); overflow: hidden; }
-.dlg h2 { margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong); }
-.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 0 24px 18px; }
-.stats div { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); }
-.stats b { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500; color: var(--text-strong); }
-.ftab { display: flex; flex-direction: column; padding: 0 24px; overflow-y: auto; border-top: 1px solid var(--divider); }
-.ftab > div { display: grid; grid-template-columns: minmax(0, 1fr) 90px 120px; gap: 12px; padding: 10px 0; border-top: 1px solid var(--divider); font-size: 14px; }
-.ftab > div:first-child { border-top: 0; padding: 12px 0 8px; font-size: 12px; color: var(--muted); }
-.ftab .rt { text-align: right; }
-.ftab .tot { grid-template-columns: minmax(0, 1fr) 120px; border-top-color: var(--line); font-weight: 600; color: var(--text-strong); padding-bottom: 16px; }
-.dlg .foot { display: flex; align-items: center; gap: 12px; padding: 16px 24px 20px; border-top: 1px solid var(--divider); flex-wrap: wrap; }
-.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; background: var(--text-strong); color: #fff; font-size: 14px; font-weight: 500; transition: opacity .3s; white-space: nowrap; }
-.toast[hidden] { display: flex; opacity: 0; pointer-events: none; }
-.demo { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 13px; color: var(--muted); box-shadow: 0 4px 16px rgba(22, 28, 43, .08); }
-.demo .btn { height: 32px; }
-.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
-.seg button { height: 36px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font-size: 14px; }
-.seg button[aria-pressed="true"] { background: var(--panel); color: var(--text-strong); font-weight: 600; box-shadow: 0 1px 2px rgba(22, 28, 43, .12), 0 0 0 1px var(--line); }
-.sc { display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 9px; column-gap: 12px; align-items: baseline; font-size: 13px; color: var(--text-2); }
-.dlg h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-strong); }
-.fld { font-size: 13px; font-weight: 600; color: var(--text-strong); }
-
-@media (max-width: 1100px) {
-  .sb { width: 76px; padding: 16px 12px; align-items: center; }
-  .sb-name, .sb-t, .sb-x { display: none; }
-  .sb-a { justify-content: center; width: 52px; padding: 0; }
-  .sb-me { border: 0; padding: 0; justify-content: center; }
-  .pg { padding: 20px 24px 28px; }
-  .cols { grid-template-columns: 40px minmax(0, 1fr) 112px 100px; }
-  .cols > :nth-child(3) { display: none; }
-  .tg { width: 124px; }
-  .ed .g { grid-template-columns: 40px minmax(0, 1fr) 110px 100px 110px 32px; }
+/* ---------- Inverse surface (sidebar, sign-in brand panel) ---------- */
+.dk-inverse, .dk-sidebar {
+  --panel: var(--inverse-panel);
+  --line: var(--inverse-line);
+  --field-line: var(--inverse-field-line);
+  --muted: var(--inverse-muted);
+  --text-2: var(--inverse-text-2);
+  --text-strong: var(--inverse-text-strong);
+  --accent-soft: var(--inverse-accent-soft);
+  --accent-text: var(--inverse-text-strong);
+  --raise: var(--inverse-raise);
 }
-@media (max-width: 680px) {
-  .app { flex-direction: column-reverse; height: auto; min-height: 100vh; }
-  .sb { position: sticky; bottom: 0; z-index: 15; flex-direction: row; justify-content: space-around; align-items: center; width: auto; height: 64px; padding: 0 4px; gap: 0; border-right: 0; border-top: 1px solid var(--line); }
-  .sb-brand, .sb-me { display: none; }
-  .sb nav { flex-direction: row; justify-content: space-around; }
-  main { overflow: visible; }
-  .pg { height: auto; padding: 16px; gap: 16px; }
-  .preview { grid-template-columns: minmax(0, 1fr); }
-  .preview > div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .preview > div { min-height: 0; padding: 12px 16px; }
-  .entry input.q { font-size: 16px; }
-  .entry label.q { padding: 0 8px 0 14px; }
-  .hints { display: none; }
-  .tg { display: none; }
-  .htot { align-items: flex-start; }
-  .cols { grid-template-columns: minmax(0, 1fr) auto; }
-  .cols > :nth-child(1), .cols > :nth-child(3), .cols > :nth-child(4) { display: none; }
-  .r, .lh { padding-left: 14px; padding-right: 14px; }
-  .list { min-height: 360px; flex-grow: 0; }
-  .ed .g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .ed .g > :nth-child(1) { display: none; }
-  .ed .g > :nth-child(2) { grid-column: 1 / -1; text-align: left; }
-  .ed .acts { padding-left: 0; }
-  .ed .ehint { display: none; }
-  .ed .acts .del2 { margin-right: auto; }
-  .entry label.q { gap: 6px; }
-  .entry label.q .go { padding: 0 12px; }
-  .demo { left: 16px; right: 16px; bottom: 76px; justify-content: space-between; }
+.dk-sidebar { background: var(--panel); border-right: 1px solid var(--line); }
+.dk-nav-item { transition: background-color .12s ease-out; }
+.dk-nav-item:hover { background: var(--raise) !important; text-decoration: none !important; }
+.dk-nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dk-sidebar .dk-nav-item:focus-visible { outline-color: var(--inverse-text-strong); }
+
+/* ---------- Button ---------- */
+.dk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-sizing: border-box; height: var(--control-md); padding: 0 16px;
+  border: 1px solid transparent; border-radius: var(--control-radius);
+  background: transparent; color: var(--text-strong);
+  font: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap;
+  cursor: pointer; text-decoration: none;
+  transition: background-color .12s ease-out, border-color .12s ease-out;
 }
+.dk-btn.dk-btn, .dk-btn.dk-btn:hover { text-decoration: none; }
+.dk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dk-btn.dk-btn--primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.dk-btn.dk-btn--primary:hover { background: var(--accent-text); }
+.dk-btn.dk-btn--secondary { background: var(--panel); border-color: var(--field-line); color: var(--text-strong); }
+.dk-btn.dk-btn--secondary:hover { background: var(--line); }
+.dk-btn.dk-btn--soft { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-text); font-weight: 600; }
+.dk-btn.dk-btn--soft:hover { background: var(--accent-soft-hover); }
+.dk-btn.dk-btn--ghost { background: transparent; color: var(--accent-text); }
+.dk-btn.dk-btn--ghost:hover { background: var(--line); }
+.dk-btn.dk-btn--danger { background: var(--panel); border-color: var(--err-line); color: var(--err); }
+.dk-btn.dk-btn--danger:hover { background: var(--err-soft); }
+.dk-btn.dk-btn--danger:focus-visible { outline-color: var(--err); }
+.dk-btn.dk-btn--danger-solid { background: var(--err); border-color: var(--err); color: var(--panel); font-weight: 600; }
+.dk-btn.dk-btn--danger-solid:hover { filter: brightness(0.92); }
+.dk-btn.dk-btn--xs { height: var(--control-xs); padding: 0 10px; font-size: 13px; border-radius: var(--control-radius-sm); }
+.dk-btn.dk-btn--sm { height: var(--control-sm); padding: 0 12px; font-size: 13px; border-radius: var(--control-radius-sm); }
+.dk-btn.dk-btn--lg { height: var(--control-lg); padding: 0 18px; font-size: 15px; }
+.dk-btn.dk-btn--block { display: flex; width: 100%; }
+.dk-btn.dk-btn--icon { padding: 0; width: var(--control-md); }
+.dk-btn.dk-btn--icon.dk-btn--sm { width: var(--control-sm); }
+.dk-btn.dk-btn--icon.dk-btn--xs { width: var(--control-xs); }
+.dk-btn:disabled, .dk-btn[aria-disabled="true"] { background: var(--line); border-color: transparent; color: var(--disabled); cursor: not-allowed; }
+
+/* ---------- Field: label, input, select, textarea, hint ---------- */
+.dk-label { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.dk-label.dk-label--lg { font-size: 14px; }
+.dk-input {
+  box-sizing: border-box; height: var(--control-md); min-width: 0; padding: 0 12px;
+  background: var(--field); border: 1px solid var(--field-line); border-radius: var(--control-radius);
+  color: var(--text-strong); font: inherit; font-size: 15px; outline: 0;
+  transition: border-color .12s ease-out, box-shadow .12s ease-out;
+}
+.dk-input::placeholder { color: var(--muted); }
+.dk-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.dk-input[aria-invalid="true"] { border-color: var(--err); }
+.dk-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px var(--err-soft); }
+.dk-input:disabled { background: var(--panel-2); color: var(--disabled); cursor: not-allowed; }
+.dk-input.dk-input--block { width: 100%; }
+.dk-input.dk-input--sm { height: 40px; padding: 0 10px; font-size: 14px; border-radius: var(--control-radius-sm); }
+.dk-input.dk-input--lg { height: var(--control-lg); padding: 0 14px; font-size: 16px; }
+textarea.dk-input { height: auto; min-height: 88px; padding: 10px 12px; line-height: 1.5; resize: vertical; }
+.dk-hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+.dk-hint.dk-hint--err { color: var(--err); }
+
+/* ---------- Chip ---------- */
+.dk-chip {
+  display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box;
+  height: var(--control-xs); padding: 0 12px; border: 1px solid var(--field-line); border-radius: var(--radius-pill);
+  background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.dk-chip:hover { border-color: var(--accent-line); }
+.dk-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dk-chip[aria-pressed="true"], .dk-chip.is-on { background: var(--text-strong); border-color: var(--text-strong); color: var(--bg); }
+
+/* ---------- Badge (status) ---------- */
+.dk-badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; background: var(--panel-2); color: var(--text-2); border: 1px solid var(--line); }
+.dk-badge--ok { background: var(--ok-soft); color: var(--ok-strong); border-color: transparent; }
+.dk-badge--warn { background: var(--warn-soft); color: var(--warn-text); border-color: transparent; }
+.dk-badge--err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+.dk-badge--info { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+.dk-badge--gratitude { background: var(--gratitude-soft); color: var(--gratitude-text); border-color: transparent; }
+.dk-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dk-badge.dk-badge--plain::before { display: none; }
+
+/* ---------- Banner ---------- */
+.dk-banner { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--control-radius); border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent-text); font-size: 14px; line-height: 1.45; }
+.dk-banner--warn { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn-text); }
+.dk-banner--err { border-color: var(--err-line); background: var(--err-soft); color: var(--err); }
+.dk-banner--ok { border-color: transparent; background: var(--ok-soft); color: var(--ok-strong); }
+
+/* ---------- Panel, rows, settings section ---------- */
+.dk-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.dk-row { transition: background-color .12s ease-out; }
+.dk-row:hover { background: var(--raise); }
+.dk-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dk-row.is-fresh { background: var(--fresh); }
+.dk-th { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.dk-settings-section { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-8); padding: 26px var(--space-7); }
+.dk-dropzone { transition: border-color .12s ease-out, background-color .12s ease-out; }
+.dk-dropzone:hover { border-color: var(--accent) !important; background: var(--raise) !important; }
+.dk-dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Tabs (underline) and segmented control ---------- */
+.dk-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+.dk-tab { height: var(--control-md); padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+.dk-tab:hover { color: var(--text-strong); text-decoration: none; }
+.dk-tab[aria-selected="true"], .dk-tab[aria-current="page"] { color: var(--text-strong); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.dk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dk-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 3px; border-radius: var(--control-radius); background: var(--line); }
+.dk-seg > button { height: 34px; padding: 0 14px; border: 0; border-radius: calc(var(--control-radius) - 3px); background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.dk-seg > button:hover { color: var(--text-strong); }
+.dk-seg > button[aria-pressed="true"] { background: var(--panel); color: var(--text-strong); font-weight: 600; box-shadow: var(--shadow-xs); }
+
+/* ---------- Dialog and toast ---------- */
+.dk-scrim { position: absolute; inset: 0; background: rgba(27, 36, 56, 0.4); }
+.dk-dialog { background: var(--panel); color: var(--text); border-radius: var(--radius-xl); box-shadow: var(--shadow-dialog); }
+/* The dialog's button row. Right-aligned on wider screens; on a phone the buttons fill the row: one runs full width, two split it 50/50 (see the phone block below). */
+.dk-dialog__actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+.dk-toast { display: inline-flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--control-radius); background: var(--inverse-panel); color: var(--inverse-text-strong); font-size: 14px; box-shadow: var(--shadow-pop); }
+
+/* ---------- Text helpers ---------- */
+.dk-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent-text); cursor: pointer; text-decoration: none; }
+.dk-link:hover { text-decoration: underline; }
+.dk-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dk-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.dk-tnum { font-variant-numeric: tabular-nums; }
+.dk-kbd { font-family: var(--font-mono); font-size: 11px; color: var(--text-2); padding: 2px 6px; border: 1px solid var(--field-line); border-radius: var(--radius-xs); background: var(--panel); }
+
+/* ---------- Checkbox ---------- */
+/* The box is 22px, but the target is the whole row (dk-check-row) or its label. Checked fills with Night, never Dusk blue.
+   Mark up the box with two icons, .dk-check__tick and .dk-check__dash; the state on the box or its row shows one. */
+.dk-check { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 22px; height: 22px; padding: 0; border: 1.5px solid var(--muted); border-radius: var(--radius-xs); background: var(--panel); color: var(--bg); transition: background-color .12s ease-out, border-color .12s ease-out; }
+.dk-check svg { display: none; width: 14px; height: 14px; }
+:is(.dk-check, .dk-check-row)[aria-checked="true"] .dk-check__tick, :is(.dk-check, .dk-check-row)[aria-checked="mixed"] .dk-check__dash { display: block; }
+.dk-check[aria-checked="true"], .dk-check[aria-checked="mixed"], .dk-check-row[aria-checked="true"] .dk-check, .dk-check-row[aria-checked="mixed"] .dk-check { background: var(--text-strong); border-color: var(--text-strong); }
+.dk-check[aria-disabled="true"][aria-checked="true"], .dk-check-row[aria-disabled="true"][aria-checked="true"] .dk-check { background: var(--muted); border-color: var(--muted); }
+.dk-check:disabled, .dk-check-row:disabled .dk-check { background: var(--panel-2); border-color: var(--line); }
+.dk-check[aria-invalid="true"], .dk-check-row[aria-invalid="true"] .dk-check { border-color: var(--err); }
+button.dk-check { cursor: pointer; }
+button.dk-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dk-check-row { display: flex; align-items: center; gap: 16px; box-sizing: border-box; width: 100%; min-height: 64px; padding: 10px 18px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background-color .12s ease-out; }
+.dk-check-row:hover { background: var(--raise); }
+.dk-check-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dk-check-row[aria-disabled="true"], .dk-check-row:disabled { cursor: not-allowed; }
+.dk-check-row[aria-disabled="true"]:hover, .dk-check-row:disabled:hover { background: transparent; }
+.dk-check-row:disabled { color: var(--disabled); }
+.dk-check-row.dk-check-row--compact { min-height: var(--control-md); padding: 0; gap: 10px; }
+.dk-check-row.dk-check-row--compact:hover { background: transparent; }
+.dk-check-group { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.dk-note { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 18px; color: var(--warn); }
+.dk-note > svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+
+/* ---------- Progress ---------- */
+/* Only for work you can measure. Unmeasured waits get dk-spin. */
+.dk-progress { position: relative; flex-grow: 1; height: 10px; border-radius: var(--radius-xs); background: var(--line); overflow: hidden; }
+.dk-progress__fill { height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width .8s ease-in-out; }
+.dk-progress.dk-progress--paused .dk-progress__fill { background: var(--muted); }
+.dk-progress.dk-progress--err .dk-progress__fill { background: var(--err); }
+
+/* ---------- Summary list (count rows) ---------- */
+/* What's in an import, an export or a file. Rows can be plain (view), dk-check-row (select), --file or --status. */
+.dk-summary { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); overflow: hidden; }
+.dk-summary > * + * { border-top: 1px solid var(--divider); }
+.dk-summary-row { display: flex; align-items: center; gap: 16px; box-sizing: border-box; min-height: 64px; padding: 10px 18px; }
+.dk-summary-row__dot { flex: none; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--ok); }
+.dk-summary-row__count { flex: none; width: var(--dk-count-w, 56px); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 18px; line-height: 24px; font-weight: 500; text-align: right; color: var(--text-strong); }
+.dk-summary-row__body { display: flex; flex-direction: column; gap: 1px; flex-grow: 1; min-width: 0; }
+.dk-summary-row__label { font-size: 15px; line-height: 22px; color: var(--text-strong); }
+.dk-summary-row__zh { font-size: 13px; line-height: 18px; color: var(--muted); }
+.dk-summary-row__detail { font-size: 13px; line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+.dk-summary-row__file { font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
+.dk-summary-row.is-off .dk-summary-row__count, .dk-check-row[aria-checked="false"] .dk-summary-row__count { color: var(--muted); text-decoration: line-through; }
+.dk-summary-row.is-off .dk-summary-row__dot { background: var(--line-strong); }
+.dk-summary-row.dk-summary-row--file { min-height: var(--control-md); padding: 0 16px; gap: 12px; font-size: 13px; }
+.dk-summary-row--file .dk-summary-row__file { flex-grow: 1; min-width: 0; font-size: 13px; color: var(--text-strong); overflow-wrap: anywhere; }
+.dk-summary-row.dk-summary-row--status { flex-wrap: wrap; gap: 10px 14px; min-height: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel-2); }
+.dk-summary-row--status .dk-summary-row__body { flex: 1 1 220px; }
+.dk-summary-row--status .dk-summary-row__label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.dk-summary-row--status .dk-summary-row__detail { font-size: 12px; line-height: 16px; }
+/* A status row that holds more than its main line: a progress bar, then an inline confirm. Put the icon, body and action in __main. */
+.dk-summary-row.dk-summary-row--stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 12px; }
+.dk-summary-row__main { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-width: 0; }
+.dk-summary-foot { display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 52px; padding: 8px 18px; background: var(--panel-2); font-size: 13px; line-height: 18px; color: var(--text-2); }
+.dk-summary :is(.dk-summary-row, .dk-check-row) > .dk-badge { flex: none; }
+
+/* ---------- Action bar ---------- */
+/* Below bp-tablet the page's one primary action docks to the bottom of main. No shadow: the line border does the work.
+   Set --dk-gutter to the padding of the panel it sits in so the bar runs edge to edge. */
+.dk-actionbar { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+/* --dock: the bar only exists below bp-tablet, for pages that show the same actions in a side column on desktop. */
+.dk-actionbar.dk-actionbar--dock { display: none; }
+
+/* ---------- Tabs that scroll ---------- */
+.dk-tabs.dk-tabs--scroll { overflow-x: auto; scrollbar-width: none; }
+.dk-tabs--scroll .dk-tab { flex: none; white-space: nowrap; }
+
+@container app (max-width: 1100px) {
+  .dk-actionbar.dk-actionbar--dock { display: flex; }
+  .dk-actionbar { position: sticky; bottom: 0; z-index: 4; margin: 0 calc(-1 * var(--dk-gutter, var(--space-6))); padding: 16px var(--dk-gutter, var(--space-6)) 20px; background: var(--panel); border-top: 1px solid var(--line); }
+}
+@container app (max-width: 640px) {
+  .dk-actionbar { --dk-gutter: var(--space-4); padding-top: 12px; padding-bottom: 16px; }
+  .dk-check-row, .dk-summary-row { padding: 10px 14px; gap: 12px; }
+  .dk-summary-row__count { width: var(--dk-count-w-phone, 44px); }
+  .dk-summary-foot { padding-left: 14px; padding-right: 14px; }
+  .dk-summary-row--stack .dk-btn.dk-btn { height: var(--control-md); }
+  /* A fade on the right edge says there are more tabs. A mask only reads alpha, so any opaque token works. */
+  .dk-tabs--scroll { padding-right: 32px; -webkit-mask-image: linear-gradient(to right, var(--text) calc(100% - 40px), transparent); mask-image: linear-gradient(to right, var(--text) calc(100% - 40px), transparent); }
+  /* Dialog actions on a phone: the buttons fill the row. One button runs full width; two split it 50/50 side by side, primary on the right. The basis is half the row minus half the gap (not 0), which keeps the split even when one button has more padding than the other. A status line goes on its own full-width line above. Long labels wrap inside the button instead of squeezing it. !important because artboards often set flex on these rows inline. */
+  .dk-dialog__actions.dk-dialog__actions { flex-direction: row !important; flex-wrap: wrap !important; align-items: stretch !important; justify-content: flex-start !important; gap: var(--space-2) !important; }
+  .dk-dialog__actions > * { flex: 1 1 calc(50% - var(--space-2) / 2) !important; min-width: 0 !important; width: auto !important; box-sizing: border-box; }
+  .dk-dialog__actions > :not(button, a, :has(button, a)) { flex: 1 1 100% !important; }
+  .dk-dialog__actions > :empty { display: none !important; }
+  .dk-dialog__actions > :has(> :is(button, a)) { display: flex !important; }
+  .dk-dialog__actions :is(button, a) { flex: 1 1 calc(50% - var(--space-2) / 2); width: 100% !important; min-width: 0; height: auto !important; min-height: var(--control-md); padding: 6px 12px !important; justify-content: center; text-align: center; white-space: normal !important; line-height: 1.25; }
+}
+
+/* ---------- Utilities ---------- */
+/* Text for screen readers only: read aloud, never shown. Don't use display: none for this, which hides it from screen readers too. */
+.dk-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.dk-scroll { scrollbar-width: thin; scrollbar-color: var(--field-line) transparent; }
+@keyframes dk-spin { to { transform: rotate(360deg); } }
+.dk-spin { animation: dk-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dk-spin { animation: none; }
+  .dk-btn, .dk-input, .dk-row, .dk-nav-item, .dk-dropzone, .dk-check, .dk-check-row, .dk-progress__fill { transition: none; }
+}
+
+</style>
+<style>
+body{margin:0;font-family: var(--font-sans)}
+a{color:var(--text-2);text-decoration:none}
+a:hover{color:var(--text-strong)}
+.be-go:hover{background:var(--accent-text)}
+.be-btn:focus-visible,.be-go:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.be-f{box-sizing:border-box;height:34px;min-width:0;padding:0 10px;background:var(--field);border:1px solid var(--field-line);border-radius:8px;color:var(--text-strong);font:inherit;font-size:14px;outline:0}
+.be-f:focus{border-color:var(--accent)}
+.be-btn:hover{background:var(--line)}
+.be-title:hover{background:var(--raise) !important}
+.be-pen{opacity:0;color:var(--muted);transition:opacity .15s}
+.be-title:hover .be-pen,.be-title:focus-visible .be-pen{opacity:1}
+.be-title:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.be-inl{box-sizing:border-box;height:40px;padding:0 10px;background:var(--field);border:1px solid var(--accent);border-radius:8px;color:var(--text-strong);font-family:inherit;outline:0;box-shadow:0 0 0 3px var(--accent-soft)}
+.be-roll{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.be-list{scrollbar-width:thin;scrollbar-color:var(--field-line) transparent}
+@media (prefers-reduced-motion: reduce){.be-roll{transition:none}
+}.app-main{scrollbar-width:thin;scrollbar-color:var(--field-line) transparent}
+.sb-nav{display:flex;flex-direction:column;gap:4px;flex-grow:1}
+/* responsive: tablet */
+@container app (max-width: 1100px) {
+  .sb { width: 76px !important; padding: 16px 12px !important; align-items: center; gap: 20px !important }
+  .sb-logo { width: 48px !important; height: 48px !important }
+  .sb-brand { justify-content: center }
+  .sb-t, .sb-x { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap } /* same as dk-vh, applied at tablet only */
+  .sb-nav { align-items: center }
+  .sb a { justify-content: center; width: 52px; padding: 0 !important; margin-top: 0 !important }
+  .sb .sb-acct { border: 0 !important; background: transparent !important; min-height: 52px !important; padding: 0 !important }
+  .pg { padding: 20px 24px 28px !important }
+  .pg-head { margin: -20px -24px -10px !important; padding: 20px 24px 10px !important; flex-wrap: wrap; row-gap: 10px !important }
+  .rs1 { grid-template-columns: minmax(0, 1fr) !important }
+  .rs2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+  .st-sec { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; padding: 22px 20px !important }
+  .rs3 { grid-template-columns: minmax(0, 1fr) !important }
+  .rs4 { grid-template-columns: minmax(0, 1fr) 80px 140px 100px !important }
+  .rs4 > :nth-child(3),
+  .rs4 > :nth-child(5) { display: none !important }
+  .rs5 { grid-template-columns: 40px minmax(0, 1fr) 64px 112px 150px !important }
+  .rs5 > :nth-child(5) { display: none !important }
+  .rs6 { flex-wrap: wrap }
+  .rs7 { flex-basis: 100% }
+  .au-brand { width: 340px !important; padding: 40px !important }
+}
+/* responsive: phone */
+@container app (max-width: 640px) {
+  .sb { position: absolute !important; left: 0; right: 0; bottom: 0; top: auto; z-index: 15; flex-direction: row !important; justify-content: space-around; align-items: center; width: auto !important; height: 64px; padding: 0 4px !important; gap: 0 !important; border-right: 0 !important; border-top: 1px solid var(--line) }
+  .sb-logo, .sb-brand { display: none !important }
+  .sb-nav { display: contents }
+  .sb a { flex-direction: column; justify-content: center; gap: 3px !important; width: auto !important; min-width: 64px; height: 56px !important; min-height: 0 !important; padding: 0 8px !important; margin: 0 !important; border: 0 !important; font-size: 11px !important }
+  .sb a > span:first-child { width: 28px !important; height: 28px !important; font-size: 11px !important }
+  .sb-t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none }
+  .app-main { height: calc(100% - 64px) !important }
+  .pg { padding: 16px 16px 24px !important; gap: 16px !important }
+  .pg-head { margin: -16px -16px -8px !important; padding: 12px 16px 8px !important; gap: 8px !important; height: auto !important }
+  .pg h1 { font-size: 22px !important }
+  .pg-head > * { flex-shrink: 1 }
+  .rs2, .rs8, .rs9, .rs10 { grid-template-columns: minmax(0, 1fr) !important }
+  .st-sec { padding: 18px 16px !important }
+  .rs4 { grid-template-columns: minmax(0, 1fr) auto !important; padding-left: 14px !important; padding-right: 14px !important }
+  .rs4 > :nth-child(2),
+  .rs4 > :nth-child(4) { display: none !important }
+  .rs5 { grid-template-columns: minmax(0, 1fr) auto !important; padding-left: 14px !important; padding-right: 14px !important }
+  .rs5 > :nth-child(1),
+  .rs5 > :nth-child(3),
+  .rs5 > :nth-child(6) { display: none !important }
+  .rs11 { grid-template-columns: 76px minmax(0, 1fr) auto !important; gap: 10px !important }
+  .rs11 > :nth-child(3),
+  .rs11 > :nth-child(4) { display: none !important }
+  .rs12 { grid-template-columns: minmax(0, 1fr) auto !important; padding-left: 14px !important; padding-right: 14px !important }
+  .rs12 > :nth-child(1),
+  .rs12 > :nth-child(3),
+  .rs12 > :nth-child(4) { display: none !important }
+  .rs13 { grid-template-columns: minmax(0, 1fr) !important }
+  .rs13 > div { border-left: 0 !important; min-height: 0 !important; padding: 12px 16px !important }
+  .rs13 > div + div { border-top: 1px solid var(--line) }
+  .rs14 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important }
+  .rs14 > :nth-child(1) { display: none !important }
+  .rs14 > :nth-child(2) { grid-column: 1 / -1; text-align: left !important }
+  .rs15 { padding-left: 0 !important; flex-wrap: wrap }
+  .rs15 > span { display: none !important }
+  .rs16 { display: none !important }
+  .rs17 { gap: 6px !important; padding: 0 8px 0 14px !important }
+  .rs17 .be-go { padding: 0 12px !important }
+  .rs18 { padding-left: 0 !important; flex-wrap: wrap }
+  .rs19 { display: none !important }
+  .rs17 input { font-size: 16px !important }
+  .rs6, .rs20, .rs21 { flex-wrap: wrap }
+  .rs22 { flex-basis: 100% }
+  .rs23 { flex-wrap: wrap; gap: 12px !important }
+  .rs24 { flex-wrap: wrap }
+  .rs25 { padding: 16px !important }
+  .rs26 { flex-wrap: wrap; padding: 10px 14px !important }
+  .rs27 { flex-wrap: wrap }
+  nav[aria-label="Member pages"], nav[aria-label="Settings pages"] { overflow-x: auto }
+  nav[aria-label="Member pages"] > span { display: none !important }
+  [role="dialog"] { width: auto !important; max-width: calc(100% - 24px); max-height: calc(100% - 24px); padding-left: 20px !important; padding-right: 20px !important }
+  [role="dialog"][aria-labelledby="cfg-title"] { height: calc(100% - 24px) !important; padding: 0 !important }
+  [role="dialog"] .rs20, [role="dialog"] .rs28 { flex-wrap: wrap }
+  .au-brand { display: none !important }
+  .au-mbrand { display: block !important }
+  .au main { padding: 24px !important; align-items: flex-start !important }
+  .rs29 { width: 100% !important }
+  .rs30 { font-size: 24px !important }
+}
+.rs31 { width: 100% !important; max-width: 400px }
+/* phone layout fixes */
+@container app (max-width: 640px) {
+.be-tr { padding-left: 0 !important; padding-right: 0 !important }
+  .be-sub > :nth-child(2) { display: none !important }
+  .sm-foot { padding: 16px 20px 20px !important }
+  .be-ex { flex-wrap: wrap; justify-content: center; max-width: 100%; height: auto !important; min-height: 44px; padding: 8px 16px !important; row-gap: 2px !important; white-space: normal !important }
+  .be-sub > :nth-child(4) { display: block !important; padding-left: 12px !important; font-size: 12px !important; color: var(--muted) !important }
+}
+
+html, body { height: 100%; }
+#app { position: fixed; inset: 0; min-height: 560px; background: var(--bg); }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="sb">
-    <div class="sb-brand">
-      <div class="sb-logo" title="Church logo"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><circle cx="5.75" cy="6.25" r="1.25"/><path d="m2.5 11.5 3.5-3 2.5 2 2-1.75 3 2.75"/></svg></div>
-      <span class="sb-name">Sample Community Church</span>
+<div id="app"></div>
+<template id="dc-template">
+<div data-theme="{{themeName}}" style="{{dcRoot}}">
+  <aside class="sb dk-sidebar" style="display: flex; flex-direction: column; gap: 24px; flex: none; width: 232px; box-sizing: border-box; padding: 20px 16px">
+    <div class="sb-brand" style="display: flex; align-items: center; gap: 12px; min-height: 48px">
+      <div class="sb-logo" title="Church logo" style="flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; box-sizing: border-box; border-radius: var(--radius-md); overflow: hidden; color: var(--muted); border: 1px dashed var(--field-line)"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><circle cx="5.75" cy="6.25" r="1.25"></circle><path d="m2.5 11.5 3.5-3 2.5 2 2-1.75 3 2.75"></path></svg></div>
+      <span class="sb-t" style="min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text-strong); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Sample Community Church</span>
     </div>
-    <nav aria-label="Main">
-      <a class="sb-a" href="#members" data-noop><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"/><path d="M11 3.2a2.5 2.5 0 0 1 0 4.6M12.5 9.8c1.3.6 2 1.9 2 3.7"/></svg><span class="sb-t">Members</span></a>
-      <a class="sb-a" href="#offerings" aria-current="page" data-noop><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4.5 5.5-4.5"/></svg><span class="sb-t">Offerings</span></a>
+    <nav class="sb-nav" aria-label="Main">
+      <a class="dk-nav-item" href="{{dcLinks.MemberDirectory}}" title="Members" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--radius-md); font-size: 15px; text-decoration: none; background: transparent; color: var(--text-2); font-weight: 500">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5.5" r="2.5"></circle><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"></path><path d="M11 3.2a2.5 2.5 0 0 1 0 4.6M12.5 9.8c1.3.6 2 1.9 2 3.7"></path></svg>
+        <span class="sb-t">Members</span>
+      </a>
+      <a class="dk-nav-item" href="{{dcLinks.Home}}" title="Offerings" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--radius-md); font-size: 15px; text-decoration: none; background: var(--accent-soft); color: var(--accent-text); font-weight: 600">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="m2.5 4.5 5.5 4.5 5.5-4.5"></path></svg>
+        <span class="sb-t">Offerings</span>
+      </a>
+      <a class="dk-nav-item" href="{{dcLinks.Attendance}}" title="Attendance" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--radius-md); font-size: 15px; text-decoration: none; background: transparent; color: var(--text-2); font-weight: 500">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11.5" rx="1.5"></rect><path d="M6 2.5h4v2H6z"></path><path d="m5.5 9.2 1.8 1.8 3.2-3.3"></path></svg>
+        <span class="sb-t">Attendance</span>
+      </a>
     </nav>
-    <a class="sb-me" href="#account" data-noop>
-      <span class="avatar">GC</span>
-      <span class="sb-x" style="display:flex;flex-direction:column;gap:1px;min-width:0;flex-grow:1"><span style="font-size:14px;font-weight:600;color:var(--text-strong)">Grace Chen</span><span style="font-size:12px;color:var(--muted)">My account</span></span>
+    <a class="dk-nav-item sb-acct" href="{{dcLinks.MemberAccount}}" title="Grace Chen, my account" style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: transparent; text-decoration: none">
+      <span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600">GC</span>
+      <span class="sb-x" style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex-grow: 1"><span style="font-size: 14px; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Grace Chen</span><span style="font-size: 12px; color: var(--muted)">My account</span></span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sb-x" style="color: var(--muted); flex: none"><path d="M6 3l5 5-5 5"></path></svg>
+    </a>
+    <a class="dk-nav-item" href="{{dcLinks.Settings}}" title="Settings" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--radius-md); font-size: 15px; text-decoration: none; background: transparent; color: var(--text-2); font-weight: 500; margin-top: -16px">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="1.9"></circle><circle cx="8" cy="8" r="4.4"></circle><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M3.5 12.5l1.4-1.4M11.1 4.9l1.4-1.4"></path></svg>
+      <span class="sb-t">Settings</span>
     </a>
   </aside>
-
-  <main>
-    <div class="pg">
-      <div class="head">
-        <a class="back" href="#offerings" data-noop aria-label="Back to Offerings" title="Back to Offerings"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></a>
-        <div class="ttls"><span id="name-slot"></span><span id="date-slot"></span></div>
-        <span class="grow"></span>
-        <div class="htot">
-          <span class="sr" aria-live="polite" id="total-live"></span>
-          <span class="num odo" aria-hidden="true" id="odo">$</span>
-          <span class="meta"><span class="num" id="count"></span><span id="dot" aria-hidden="true">·</span><span role="status" class="status" id="status"></span></span>
-        </div>
-        <button class="go" type="button" id="submit">Submit batch</button>
-      </div>
-
-      <div class="entry">
-        <label class="q">
-          <span class="sr">Next offering</span>
-          <input class="num q" id="q" placeholder="e.g. grace chen 100 general 75 missions 25" autocomplete="off" spellcheck="false">
-          <button class="icon" type="button" id="cfg" aria-label="Entry defaults and shortcuts" title="Entry defaults and shortcuts"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6"/><circle cx="10" cy="4.5" r="1.5"/><circle cx="6" cy="11.5" r="1.5"/></svg></button>
-          <button class="go" type="button" id="record">Record
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v5a2 2 0 0 1-2 2H4"/><path d="M7 7l-3 3 3 3"/></svg>
-          </button>
-        </label>
-        <div class="preview" aria-live="polite" id="preview"></div>
-      </div>
-
-      <div class="list" id="list"></div>
+<main class="app-main dk-scroll" style="flex: 1 1 0; min-width: 0; height: 100%; overflow-y: auto">
+<div class="pg" style="color: var(--text); height: 100%; box-sizing: border-box; padding: 20px 28px 28px; background: var(--bg); display: flex; flex-direction: column; gap: 20px">
+  <div class="pg-head" style="flex: none; position: sticky; top: 0; z-index: 5; margin: -20px -28px -10px; padding: 20px 28px 10px; background: var(--bg); display: flex; align-items: center; gap: 12px; height: 60px">
+    <a href="{{dcLinks.Home}}" aria-label="Back to Offerings" title="Back to Offerings" style="flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 44px; margin-left: -10px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></a>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0">
+      <sc-if value="{{nameView}}" hint-placeholder-val="{{true}}">
+        <button class="be-title" type="button" onClick="{{editName}}" aria-label="Rename batch, currently {{name}}" style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 8px; background: transparent; color: var(--text-strong); font: inherit; font-size: 19px; font-weight: 600; cursor: text">{{name}}<svg class="be-pen" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5 13.5 5 6 12.5 3 13l.5-3z"></path></svg></button>
+      </sc-if>
+      <sc-if value="{{nameEdit}}" hint-placeholder-val="{{false}}">
+        <input class="be-inl" value="{{nameDraft}}" onChange="{{onNameDraft}}" onKeyDown="{{onNameKey}}" onBlur="{{commitName}}" autoFocus="{{yes}}" aria-label="Batch name" style="width: 280px; height: 30px; margin-left: -8px; font-size: 19px; font-weight: 600">
+      </sc-if>
+      <sc-if value="{{dateView}}" hint-placeholder-val="{{true}}">
+        <button class="be-title" type="button" onClick="{{editDate}}" aria-label="Change batch date, currently {{dateLabel}}" style="display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path></svg>{{dateLabel}}<svg class="be-pen" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5 13.5 5 6 12.5 3 13l.5-3z"></path></svg></button>
+      </sc-if>
+      <sc-if value="{{dateEdit}}" hint-placeholder-val="{{false}}">
+        <input class="be-inl" type="date" value="{{dateDraft}}" onChange="{{onDateDraft}}" onKeyDown="{{onDateKey}}" onBlur="{{commitDate}}" autoFocus="{{yes}}" aria-label="Batch date" style="width: 170px; height: 26px; margin-left: -8px; font-size: 13px">
+      </sc-if>
     </div>
-  </main>
+    <span style="flex-grow: 1"></span>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3px; padding-right: 8px">
+      <span style="position: absolute; left: -9999px" aria-live="polite">Batch total {{total}}</span>
+      <span class="dk-num" aria-hidden="true" style="display: flex; align-items: flex-start; height: 1.2em; overflow: hidden; font-size: 28px; font-weight: 600; line-height: 1.2em; letter-spacing: -0.01em; color: var(--text-strong)">$<sc-for list="{{odo}}" as="o" hint-placeholder-count="8"><span style="{{o.box}}"><span class="be-roll" style="{{o.strip}}">{{o.text}}</span></span></sc-for></span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted)">
+        <span class="dk-num" style="font-size: 12px">{{countLabel}}</span>
+        <sc-if value="{{showStatus}}" hint-placeholder-val="{{true}}"><span aria-hidden="true">·</span></sc-if>
+        <span role="status" style="{{statusStyle}}">
+          <sc-if value="{{saving}}" hint-placeholder-val="{{false}}"><svg class="dk-spin" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6"></path></svg></sc-if>
+          <sc-if value="{{saved}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"></path></svg></sc-if>
+          {{statusLabel}}
+        </span>
+      </span>
+    </div>
+    <button class="be-go" type="button" onClick="{{openSubmit}}" disabled="{{cantSubmit}}" style="{{submitStyle}}">Submit batch</button>
+  </div>
+
+  <div class="be" style="flex: none; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; overflow: hidden">
+    <label class="rs17" style="display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 12px 0 20px">
+      <span style="position: absolute; left: -9999px">Next offering</span>
+      <input class="dk-num" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" placeholder="e.g. grace chen 100 general 75 missions 25" autocomplete="off" spellcheck="false" style="flex-grow: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-strong); font-size: 19px">
+      <button class="dk-btn dk-btn--ghost dk-btn--icon" type="button" onClick="{{openCfg}}" aria-label="Entry defaults and shortcuts" title="Entry defaults and shortcuts" style="flex: none; display: flex; align-items: center; justify-content: center; color: var(--muted)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6"></path><circle cx="10" cy="4.5" r="1.5"></circle><circle cx="6" cy="11.5" r="1.5"></circle></svg></button>
+      <button class="be-go" type="button" onClick="{{record}}" disabled="{{cantRecord}}" style="{{recordStyle}}">Record
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v5a2 2 0 0 1-2 2H4"></path><path d="M7 7l-3 3 3 3"></path></svg>
+      </button>
+    </label>
+
+    <div class="rs13" aria-live="polite" style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr) minmax(0, 1.2fr); border-top: 1px solid var(--line); background: var(--panel-2)">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 14px; min-width: 0">
+        <span style="font-size: 12px; color: var(--muted)">Giver</span>
+        <span style="display: flex; align-items: baseline; gap: 8px; min-width: 0">
+          <span style="{{whoStyle}}">{{whoName}}</span>
+          <span style="{{whoTagStyle}}">{{whoTag}}</span>
+        </span>
+        <sc-if value="{{whoChoices}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 2px">
+            <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+              <button class="be-btn" type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}<sc-if value="{{c.on}}" hint-placeholder-val="{{false}}"><span class="dk-kbd" style="font-size: 10px; padding: 1px 5px">Enter</span></sc-if></button>
+            </sc-for>
+            <span style="font-size: 12px; color: var(--muted); margin-left: 2px"><span class="dk-kbd" style="font-size: 10px; padding: 1px 5px">Tab</span> to switch</span>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 14px; border-left: 1px solid var(--line)">
+        <span style="font-size: 12px; color: var(--muted)">Amount</span>
+        <span class="dk-num" style="{{amtStyle}}">{{amt}}</span>
+        <span style="font-size: 13px; color: var(--muted)">{{amtSub}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 20px 14px; border-left: 1px solid var(--line); min-width: 0">
+        <span style="font-size: 12px; color: var(--muted)">{{fundsLabel}}</span>
+        <div style="{{fundsWrap}}">
+          <sc-for list="{{fundItems}}" as="f" hint-placeholder-count="2">
+            <span style="display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap"><span style="{{f.style}}">{{f.fund}}</span><span class="dk-num" style="font-size: 0.88em; color: var(--text-2)">{{f.amount}}</span></span>
+          </sc-for>
+        </div>
+        <sc-if value="{{hasFundErr}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; font-weight: 600; color: var(--err)">{{fundErr}}</span></sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div class="be-list dk-scroll" style="display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow-y: auto; flex-grow: 1; min-height: 0">
+    <div class="rs12" style="position: sticky; top: 0; z-index: 1; flex: none; display: grid; grid-template-columns: 40px minmax(0, 1fr) 130px 170px 100px; gap: 12px; padding: 10px 20px; font-size: 12px; color: var(--muted); background: var(--panel); border-bottom: 1px solid var(--line)">
+      <span>No.</span><span>Giver</span><span>Method</span><span>Fund</span><span style="text-align: right">Amount</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+      <sc-if value="{{r.notEditing}}" hint-placeholder-val="{{true}}">
+        <div style="position: relative; flex: none">
+          <button class="dk-row be-tr" type="button" onClick="{{r.open}}" aria-label="Edit entry {{r.no}}" style="{{r.style}}">
+            <span class="rs12" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 130px 170px 100px; gap: 12px; align-items: center; height: 44px">
+              <span class="dk-num" style="font-size: 13px; color: var(--muted)">{{r.no}}</span>
+              <span style="display: flex; align-items: baseline; gap: 8px; min-width: 0"><span style="font-size: 15px; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="{{r.envStyle}}">{{r.env}}</span></span>
+              <span style="font-size: 14px; color: var(--text-2)">{{r.methodLabel}}</span>
+              <span style="font-size: 14px; color: var(--text-2)">{{r.fundLabel}}</span>
+              <span class="dk-num" style="font-size: 14px; text-align: right; color: var(--text-strong)">{{r.amount}}</span>
+            </span>
+            <sc-if value="{{r.showLines}}" hint-placeholder-val="{{false}}">
+              <sc-for list="{{r.lines}}" as="l" hint-placeholder-count="2">
+                <span class="rs12 be-sub" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 130px 170px 100px; gap: 12px; align-items: center; height: 24px">
+                  <span></span><span></span><span></span>
+                  <span style="font-size: 13px; color: var(--text-2); padding-left: 20px">{{l.fund}}</span>
+                  <span class="dk-num" style="font-size: 13px; text-align: right; color: var(--muted)">{{l.amount}}</span>
+                </span>
+              </sc-for>
+            </sc-if>
+          </button>
+          <sc-if value="{{r.isSplit}}" hint-placeholder-val="{{false}}">
+            <button class="be-btn rs16" type="button" onClick="{{r.toggle}}" aria-expanded="{{r.expanded}}" aria-label="{{r.toggleLabel}}" style="position: absolute; top: 8px; right: 126px; display: flex; align-items: center; gap: 6px; width: 176px; height: 28px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{r.chev}}"><path d="m6 3 5 5-5 5"></path></svg>{{r.splitLabel}}</button>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}">
+        <div onKeyDown="{{r.onEditKey}}" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 20px 14px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--accent)">
+          <div class="rs14" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 110px 120px 32px; gap: 8px; align-items: center">
+            <span class="dk-num" style="font-size: 13px; color: var(--accent)">{{r.no}}</span>
+            <label style="display: flex; min-width: 0"><span style="position: absolute; left: -9999px">Giver</span>
+              <select class="be-f" value="{{r.dEnv}}" onChange="{{r.onEnv}}" style="width: 100%">
+                <option value="0412">Grace Chen 陳恩慈 · 0412</option><option value="0356">Grace Liu 劉雅恩 · 0356</option><option value="0388">David &amp; Mei Lin Wu · 0388</option><option value="0217">Samuel Ortega · 0217</option><option value="0144">Joseph Tan 陳約瑟 · 0144</option><option value="0620">Hannah Park · 0620</option><option value="0503">Esther Lam 林以斯帖 · 0503</option><option value="0275">Peter Ng · 0275</option><option value="anon">Anonymous</option><option value="{{r.dNewVal}}" hidden="{{r.noNew}}">{{r.dNewLabel}}</option>
+              </select></label>
+            <label style="display: flex"><span style="position: absolute; left: -9999px">Method</span><select class="be-f" value="{{r.dMethod}}" onChange="{{r.onMethod}}" style="width: 100%"><option>Cash</option><option>Check</option><option>Card</option><option>Online</option></select></label>
+            <sc-if value="{{r.isCheck}}" hint-placeholder-val="{{true}}"><label style="display: flex"><span style="position: absolute; left: -9999px">Check number</span><input class="be-f dk-num" value="{{r.dCheck}}" onChange="{{r.onCheck}}" placeholder="Check no." style="width: 100%; font-size: 13px"></label></sc-if>
+            <sc-if value="{{r.notCheck}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+            <label style="display: flex"><span style="position: absolute; left: -9999px">Amount</span><input class="be-f dk-num" value="{{r.dTotal}}" onChange="{{r.onTotal}}" inputmode="decimal" style="width: 100%; text-align: right; font-size: 13px"></label>
+            <span></span>
+          </div>
+          <sc-for list="{{r.dLines}}" as="l" hint-placeholder-count="2">
+            <div class="rs14" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 110px 120px 32px; gap: 8px; align-items: center">
+              <span></span>
+              <span style="font-size: 12px; color: var(--muted); text-align: right">{{l.label}}</span>
+              <label style="display: flex; grid-column: span 2"><span style="position: absolute; left: -9999px">Fund</span><select class="be-f" value="{{l.fund}}" onChange="{{l.onFund}}" style="width: 100%"><option>General Fund</option><option>Missions</option><option>Building Fund</option><option>Benevolence</option></select></label>
+              <label style="display: flex"><span style="position: absolute; left: -9999px">Amount for this fund</span><input class="be-f dk-num" value="{{l.amt}}" onChange="{{l.onAmt}}" inputmode="decimal" style="width: 100%; text-align: right; font-size: 13px"></label>
+              <sc-if value="{{l.canRemove}}" hint-placeholder-val="{{true}}"><button class="dk-btn dk-btn--ghost dk-btn--sm" type="button" onClick="{{l.remove}}" aria-label="Remove {{l.fund}}" style="display: flex; align-items: center; justify-content: center; width: 32px; color: var(--muted)"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"></path></svg></button></sc-if>
+              <sc-if value="{{l.noRemove}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+            </div>
+          </sc-for>
+          <div class="rs14" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 120px 110px 120px 32px; gap: 8px; align-items: center">
+            <span></span>
+            <span style="{{r.balStyle}}">{{r.balLabel}}</span>
+            <button class="be-btn" type="button" onClick="{{r.addLine}}" style="grid-column: span 2; justify-self: start; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: 6px; background: transparent; color: var(--accent-text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Split into another fund</button>
+          </div>
+          <div class="rs15" style="display: flex; align-items: center; gap: 8px; padding-top: 6px; padding-left: 48px; border-top: 1px solid var(--line)">
+            <button class="dk-btn dk-btn--danger dk-btn--sm" type="button" onClick="{{r.remove}}" style="margin-left: -10px">Delete entry</button>
+            <span style="flex-grow: 1; font-size: 12px; color: var(--muted)"><span class="dk-kbd" style="font-size: 10px; padding: 1px 5px">Enter</span> saves · <span class="dk-kbd" style="font-size: 10px; padding: 1px 5px">Esc</span> cancels</span>
+            <button class="dk-btn dk-btn--secondary dk-btn--sm" type="button" onClick="{{r.cancel}}">Cancel</button>
+            <button class="be-go" type="button" onClick="{{r.save}}" disabled="{{r.cantSave}}" style="{{r.saveStyle}}">Save</button>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+    <sc-if value="{{noRows}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; flex-grow: 1; padding: 40px 24px; text-align: center">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600; color: var(--text-strong)">No entries yet</h2>
+        <p style="margin: 0; max-width: 380px; font-size: 14px; line-height: 1.5; color: var(--muted)">Type a giver, an amount and a fund above, then press <span class="dk-kbd">Enter</span>.</p>
+        <button class="dk-btn dk-btn--secondary be-ex" type="button" onClick="{{tryExample}}" style="display: flex; align-items: center; gap: 10px; margin-top: 6px">Fill in an example<span class="dk-num" style="font-size: 13px; color: var(--muted)">grace chen 100 chk 1047 general</span></button>
+      </div>
+    </sc-if>
+  </div>
 </div>
-<div id="dialog"></div>
-<div id="cfg-dialog"></div>
-<div class="toast" id="toast" hidden role="status"></div>
-<div class="demo" id="demo"><span>Prototype with sample data. Nothing is saved.</span><button class="btn" type="button" id="reset">Reset</button></div>
-
+</main>
+<sc-if value="{{cfgOpen}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(15, 12, 24, 0.55)">
+    <div role="dialog" aria-modal="true" aria-labelledby="ed-title" onKeyDown="{{onCfgKey}}" style="display: flex; flex-direction: column; width: 460px; max-width: 100%; max-height: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 22px 24px 18px">
+        <h2 id="ed-title" style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong)">Entry defaults</h2>
+        <span style="font-size: 14px; color: var(--muted)">Used when an entry doesn’t name a method or fund.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 24px 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span id="ed-method" style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Method</span>
+          <div role="group" aria-labelledby="ed-method" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2)">
+            <sc-for list="{{methodOpts}}" as="m" hint-placeholder-count="4">
+              <button type="button" onClick="{{m.set}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; color: var(--text-strong)">Fund</span>
+          <select class="be-f" value="{{stickyFund}}" onChange="{{onStickyFund}}" style="width: 100%; height: 40px"><option>General Fund</option><option>Missions</option><option>Building Fund</option><option>Benevolence</option></select>
+        </label>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 24px 20px; border-top: 1px solid var(--divider); background: var(--panel-2); overflow-y: auto">
+        <h3 style="margin: 0; font-size: 13px; font-weight: 600; color: var(--text-strong)">Typing shortcuts</h3>
+        <div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); row-gap: 9px; column-gap: 12px; align-items: baseline; font-size: 13px; color: var(--text-2)">
+          <span><span class="dk-kbd">Enter</span></span><span>Record the entry</span>
+          <span><span class="dk-kbd">Tab</span></span><span>Switch between suggested givers</span>
+          <span><span class="dk-kbd">Up</span></span><span>Edit the last entry, when the box is empty</span>
+          <span><span class="dk-kbd">0412</span></span><span>Find a giver by envelope number</span>
+          <span><span class="dk-kbd">chk 1047</span></span><span>Paid by check, with its number</span>
+          <span><span class="dk-kbd">anon</span></span><span>A gift with no name</span>
+          <span><span class="dk-kbd">@missions</span></span><span>Make Missions the default fund</span>
+        </div>
+      </div>
+      <div class="dk-dialog__actions" style="display: flex; justify-content: flex-end; padding: 14px 24px 18px; border-top: 1px solid var(--divider)">
+        <button class="dk-btn dk-btn--primary" type="button" onClick="{{closeCfg}}" autoFocus="{{yes}}">Done</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{submitOpen}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: rgba(15, 12, 24, 0.55)">
+    <div role="dialog" aria-modal="true" aria-labelledby="sb-title" onKeyDown="{{onSubmitKey}}" style="display: flex; flex-direction: column; width: 480px; max-width: 100%; max-height: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 22px 24px 16px">
+        <h2 id="sb-title" style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-strong)">Submit this batch?</h2>
+        <span style="font-size: 14px; color: var(--muted)">{{name}} · {{dateLabel}}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 0 24px 18px">
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2)"><span style="font-size: 12px; color: var(--muted)">Donors</span><span class="dk-num" style="font-size: 20px; font-weight: 500; color: var(--text-strong)">{{donorCount}}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2)"><span style="font-size: 12px; color: var(--muted)">Entries</span><span class="dk-num" style="font-size: 20px; font-weight: 500; color: var(--text-strong)">{{count}}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2)"><span style="font-size: 12px; color: var(--muted)">Total</span><span class="dk-num" style="font-size: 20px; font-weight: 500; color: var(--text-strong)">{{total}}</span></div>
+      </div>
+      <sc-if value="{{hasAnon}}" hint-placeholder-val="{{false}}">
+        <span style="padding: 0 24px 14px; font-size: 13px; color: var(--muted)">{{anonNote}}</span>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; padding: 0 24px; overflow-y: auto; border-top: 1px solid var(--divider)">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px 120px; gap: 12px; padding: 12px 0 8px; font-size: 12px; color: var(--muted)"><span>Fund</span><span style="text-align: right">Gifts</span><span style="text-align: right">Amount</span></div>
+        <sc-for list="{{fundRows}}" as="f" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px 120px; gap: 12px; padding: 10px 0; border-top: 1px solid var(--divider); font-size: 14px"><span style="color: var(--text-strong); font-weight: 500">{{f.fund}}</span><span class="dk-num" style="text-align: right; color: var(--muted)">{{f.gifts}}</span><span class="dk-num" style="text-align: right; color: var(--text-strong)">{{f.amount}}</span></div>
+        </sc-for>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; padding: 12px 0 16px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--text-strong)"><span>Total</span><span class="dk-num" style="text-align: right">{{total}}</span></div>
+      </div>
+      <div class="sm-foot dk-dialog__actions" style="display: flex; align-items: center; gap: 12px; padding: 16px 24px 20px; border-top: 1px solid var(--divider)">
+        <span style="flex-grow: 1; font-size: 13px; color: var(--muted)">You can still reopen a submitted batch to fix an entry.</span>
+        <button class="dk-btn dk-btn--secondary" type="button" onClick="{{closeSubmit}}" style="flex: none">Keep entering</button>
+        <a class="dk-btn dk-btn--primary" href="{{dcLinks.Home}}" style="flex: none; display: flex; align-items: center">Submit batch</a>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</template>
+<script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/dist/preact.umd.js"></script>
 <script>
+
 (function () {
-  const FUNDS = ['General Fund', 'Missions', 'Building Fund', 'Benevolence']
-  const METHODS = ['Cash', 'Check', 'Card', 'Online']
-  const BASE_PEOPLE = [
-    { env: '0412', name: 'Grace Chen 陳恩慈' }, { env: '0356', name: 'Grace Liu 劉雅恩' },
-    { env: '0388', name: 'David & Mei Lin Wu' }, { env: '0217', name: 'Samuel Ortega' },
-    { env: '0144', name: 'Joseph Tan 陳約瑟' }, { env: '0620', name: 'Hannah Park' },
-    { env: '0503', name: 'Esther Lam 林以斯帖' }, { env: '0275', name: 'Peter Ng' },
-  ]
-  const MORE = [['0702', 'Anna Ho 何安娜'], ['0703', 'Ben Lau 劉本'], ['0704', 'Christine Yip 葉嘉欣'], ['0705', 'Michael Kwok 郭明'], ['0706', 'Rebecca Lin 林慧'], ['0707', 'Timothy Cheung 張提摩太'], ['0708', 'Sarah Lee'], ['0709', 'James Ho 何雅各'], ['0710', 'Priya Nair'], ['0711', 'Jonathan Fung 馮約拿單'], ['0388', 'David & Mei Lin Wu'], ['0275', 'Peter Ng']]
-  let people
+  var h = preact.h;
+  var DCLogic = (function () {
+    function DCLogic(p) { preact.Component.call(this, p); }
+    DCLogic.prototype = Object.create(preact.Component.prototype);
+    DCLogic.prototype.constructor = DCLogic;
+    DCLogic.prototype.render = function () { return renderNode(TREE, this.renderVals(), this); };
+    return DCLogic;
+  })();
+  window.DCLogic = DCLogic;
 
-  const $ = sel => document.querySelector(sel)
-  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-  const money = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  const sum = lines => lines.reduce((a, l) => a + (parseFloat(l.amt) || 0), 0)
-  const pad = n => String(n).padStart(3, '0')
-  const PEN = '<svg class="pen" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5 13.5 5 6 12.5 3 13l.5-3z"/></svg>'
+  // Template tree, parsed once from <template id="dc-template">.
+  var CAMEL = { onclick: 'onClick', onchange: 'onChange', onkeydown: 'onKeyDown', onblur: 'onBlur', oninput: 'onInput', onfocus: 'onFocus', autofocus: 'autoFocus' };
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return parseFloat(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  var WHOLE = /^\{\{([^{}]+)\}\}$/, ANY = /\{\{([^{}]+)\}\}/g;
+  function interp(str, scope) {
+    return str.replace(ANY, function (_, p) { var v = lookup(p, scope); return v == null || v === false ? '' : String(v); });
+  }
+  function attrValue(raw, scope) {
+    var m = raw.match(WHOLE);
+    if (m) return lookup(m[1], scope);
+    return raw.indexOf('{{') >= 0 ? interp(raw, scope) : raw;
+  }
+  function compile(node) {
+    if (node.nodeType === 3) return { t: node.nodeValue };
+    if (node.nodeType !== 1) return null;
+    var tag = node.localName, attrs = [];
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i];
+      if (a.name.indexOf('hint-') === 0) continue;
+      attrs.push([CAMEL[a.name] || a.name, a.value]);
+    }
+    var kids = [];
+    var src = tag === 'template' ? node.content : node;
+    for (var c = src.firstChild; c; c = c.nextSibling) { var k = compile(c); if (k) kids.push(k); }
+    return { tag: tag, attrs: attrs, kids: kids, svg: node.namespaceURI === 'http://www.w3.org/2000/svg' };
+  }
+  function renderKids(kids, scope, comp) {
+    var out = [];
+    for (var i = 0; i < kids.length; i++) {
+      var r = renderNode(kids[i], scope, comp);
+      if (Array.isArray(r)) out.push.apply(out, r); else if (r != null) out.push(r);
+    }
+    return out;
+  }
+  function get(attrs, name) { for (var i = 0; i < attrs.length; i++) if (attrs[i][0] === name) return attrs[i][1]; }
+  var focused = new WeakSet();
+  function renderNode(n, scope, comp) {
+    if (n.t !== undefined) return n.t.indexOf('{{') >= 0 ? interp(n.t, scope) : n.t;
+    if (n.tag === 'sc-if') return attrValue(get(n.attrs, 'value'), scope) ? renderKids(n.kids, scope, comp) : null;
+    if (n.tag === 'sc-for') {
+      var list = attrValue(get(n.attrs, 'list'), scope) || [], as = get(n.attrs, 'as') || 'item', out = [];
+      list.forEach(function (item, idx) {
+        var s = Object.create(scope); s[as] = item; s.$index = idx;
+        out.push.apply(out, renderKids(n.kids, s, comp));
+      });
+      return out;
+    }
+    var props = {}, isText = n.tag === 'input' || n.tag === 'textarea';
+    for (var i = 0; i < n.attrs.length; i++) {
+      var name = n.attrs[i][0], v = attrValue(n.attrs[i][1], scope);
+      // React-style onChange fires on every keystroke; Preact's native change does not.
+      if (name === 'onChange' && isText) name = 'onInput';
+      if (name === 'autoFocus') {
+        if (v) props.ref = function (el) { if (el && !focused.has(el)) { focused.add(el); setTimeout(function () { el.focus(); }, 0); } };
+        continue;
+      }
+      if (name === 'href' && n.tag === 'a' && v === '#') props.onClick = function (e) { e.preventDefault(); };
+      props[name] = v;
+    }
+    return h.apply(null, [n.tag, props].concat(renderKids(n.kids, scope, comp)));
+  }
+  var TREE;
+  window.dcMount = function (Component, props) {
+    var tpl = document.getElementById('dc-template');
+    var root = null;
+    for (var c = tpl.content.firstChild; c; c = c.nextSibling) if (c.nodeType === 1) { root = c; break; }
+    TREE = compile(root);
+    preact.render(h(Component, props), document.getElementById('app'));
+  };
+})();
 
-  let s, saveTimer
-  function seed() {
-    people = BASE_PEOPLE.slice()
-    MORE.forEach(([env, name]) => { if (!people.some(p => p.env === env)) people.push({ env, name }) })
-    const g = (fund, amt) => [{ fund, amt }]
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.seed = 'split';
+    this.people = [
+      { env: '0412', name: 'Grace Chen 陳恩慈' }, { env: '0356', name: 'Grace Liu 劉雅恩' },
+      { env: '0388', name: 'David & Mei Lin Wu' }, { env: '0217', name: 'Samuel Ortega' },
+      { env: '0144', name: 'Joseph Tan 陳約瑟' }, { env: '0620', name: 'Hannah Park' },
+      { env: '0503', name: 'Esther Lam 林以斯帖' }, { env: '0275', name: 'Peter Ng' }
+    ];
+    const g = (fund, amt) => [{ fund, amt }];
     const common = [
       { no: 35, env: '0356', name: 'Grace Liu 劉雅恩', method: 'Check', check: '2231', lines: g('General Fund', 80) },
       { no: 34, env: '0503', name: 'Esther Lam 林以斯帖', method: 'Check', check: '3310', lines: g('General Fund', 100) },
       { no: 33, env: '0620', name: 'Hannah Park', method: 'Cash', check: '', lines: g('General Fund', 60) },
-      { no: 32, env: '0217', name: 'Samuel Ortega', method: 'Cash', check: '', lines: g('Missions', 40) },
-    ]
-    const amts = [100, 50, 200, 20, 300, 75, 150, 40, 500, 60, 250, 120, 80, 35, 1000, 45, 200, 100, 60, 150, 25, 300, 90, 100, 500, 70, 40, 200, 110, 30]
-    amts.push(5812 - amts.reduce((a, x) => a + x, 0))
-    const methods = ['Cash', 'Check', 'Online', 'Check', 'Cash', 'Check']
+      { no: 32, env: '0217', name: 'Samuel Ortega', method: 'Cash', check: '', lines: g('Missions', 40) }
+    ];
+    const more = [['0702', 'Anna Ho 何安娜'], ['0703', 'Ben Lau 劉本'], ['0704', 'Christine Yip 葉嘉欣'], ['0705', 'Michael Kwok 郭明'], ['0706', 'Rebecca Lin 林慧'], ['0707', 'Timothy Cheung 張提摩太'], ['0708', 'Sarah Lee'], ['0709', 'James Ho 何雅各'], ['0710', 'Priya Nair'], ['0711', 'Jonathan Fung 馮約拿單'], ['0388', 'David & Mei Lin Wu'], ['0275', 'Peter Ng']];
+    more.forEach(([env, name]) => { if (!this.people.some((p) => p.env === env)) this.people.push({ env, name }); });
+    const amts = [100, 50, 200, 20, 300, 75, 150, 40, 500, 60, 250, 120, 80, 35, 1000, 45, 200, 100, 60, 150, 25, 300, 90, 100, 500, 70, 40, 200, 110, 30];
+    amts.push(5812 - amts.reduce((a, x) => a + x, 0));
+    const methods = ['Cash', 'Check', 'Online', 'Check', 'Cash', 'Check'];
     const older = amts.map((amt, i) => {
-      const who = MORE[i % MORE.length], method = methods[i % methods.length]
-      const lines = i % 9 === 4 && amt >= 200 ? [{ fund: 'General Fund', amt: amt - 100 }, { fund: 'Missions', amt: 100 }]
-        : [{ fund: i % 7 === 3 ? 'Missions' : (i % 11 === 6 ? 'Building Fund' : (i % 13 === 8 ? 'Benevolence' : 'General Fund')), amt }]
-      return { no: i + 1, env: who[0], name: who[1], method, check: method === 'Check' ? String(2000 + i * 37) : '', lines }
-    }).reverse()
-    const joseph = { no: 36, env: '0144', name: 'Joseph Tan 陳約瑟', method: 'Check', check: '881', lines: [{ fund: 'Building Fund', amt: 300 }, { fund: 'General Fund', amt: 200 }] }
-    const empty = new URLSearchParams(location.search).has('empty')
-    s = {
-      q: '', stickyFund: 'General Fund', stickyMethod: 'Check',
-      rows: empty ? [] : [joseph].concat(common).concat(older),
-      edit: null, added: [], pick: 0, expanded: {}, cfgOpen: false,
-      batchName: 'English Worship', batchDate: '2026-09-27', nameDraft: null, dateDraft: null,
-      saveState: 'saved', everSaved: false, submitOpen: false,
-    }
+      const who = more[i % more.length], method = methods[i % methods.length];
+      const lines = i % 9 === 4 && amt >= 200 ? [{ fund: 'General Fund', amt: amt - 100 }, { fund: 'Missions', amt: 100 }] : [{ fund: i % 7 === 3 ? 'Missions' : (i % 11 === 6 ? 'Building Fund' : (i % 13 === 8 ? 'Benevolence' : 'General Fund')), amt }];
+      return { no: i + 1, env: who[0], name: who[1], method, check: method === 'Check' ? String(2000 + i * 37) : '', lines };
+    }).reverse();
+    const joseph = { no: 36, env: '0144', name: 'Joseph Tan 陳約瑟', method: 'Check', check: '881' };
+    const split = this.seed === 'split';
+    this.counted = split ? 6692 : 6842;
+    const blank = this.props.start === 'empty';
+    this.state = {
+      q: blank ? '' : split ? 'grace chen 100 chk 1047 general 75 missions 25' : 'grace chen 250 chk 1047',
+      stickyFund: 'General Fund', stickyMethod: 'Check',
+      rows: blank ? [] : [{ ...joseph, lines: split ? [{ fund: 'Building Fund', amt: 300 }, { fund: 'General Fund', amt: 200 }] : g('General Fund', 500) }].concat(common).concat(older),
+      olderCount: 0, olderTotal: 0, edit: null, added: [], pick: 0, expanded: {}, cfgOpen: false,
+      batchName: 'English Worship', batchDate: '2026-09-27', nameDraft: null, dateDraft: null, saveState: 'saved'
+    };
   }
-
-  // ── Parsing the one-line entry ──────────────────────
-  function parse(q) {
-    const funds = { general: 'General Fund', missions: 'Missions', building: 'Building Fund', benevolence: 'Benevolence' }
-    const methods = { cash: 'Cash', card: 'Card', online: 'Online', chk: 'Check', check: 'Check' }
-    const w = q.trim().toLowerCase().replace(/\+/g, ' ').split(/\s+/).filter(Boolean)
-    const out = { method: null, check: null, person: null, sticky: {}, items: [], hits: [], rest: [] }
-    const rest = []
+  money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  sum(lines) { return lines.reduce((a, l) => a + (parseFloat(l.amt) || 0), 0); }
+  parse(q, added = this.state.added) {
+    const funds = { general: 'General Fund', missions: 'Missions', building: 'Building Fund', benevolence: 'Benevolence' };
+    const methods = { cash: 'Cash', card: 'Card', online: 'Online', chk: 'Check', check: 'Check' };
+    const w = q.trim().toLowerCase().replace(/\+/g, ' ').split(/\s+/).filter(Boolean);
+    const out = { method: null, check: null, person: null, sticky: {}, items: [], hits: [], rest: [] };
+    const rest = [];
     for (let i = 0; i < w.length; i++) {
-      let t = w[i]
-      if (t[0] === '@') { t = t.slice(1); if (funds[t]) out.sticky.fund = funds[t]; if (methods[t]) out.sticky.method = methods[t]; continue }
-      if (methods[t]) { out.method = methods[t]; if (out.method === 'Check' && /^\d+$/.test(w[i + 1] || '')) out.check = w[++i]; continue }
-      if (funds[t]) { out.items.push({ f: funds[t] }); continue }
-      if (t === 'anon' || t === 'anonymous') { out.person = { env: '', name: 'Anonymous', anon: true }; continue }
-      const env = people.find(p => p.env && p.env === t.replace('#', ''))
-      if (env) { out.person = env; continue }
-      if (/^\$?\d+(\.\d{1,2})?$/.test(t)) { out.items.push({ n: parseFloat(t.replace('$', '')) }); continue }
-      rest.push(t)
+      let t = w[i];
+      if (t[0] === '@') { t = t.slice(1); if (funds[t]) out.sticky.fund = funds[t]; if (methods[t]) out.sticky.method = methods[t]; continue; }
+      if (methods[t]) { out.method = methods[t]; if (out.method === 'Check' && /^\d+$/.test(w[i + 1] || '')) out.check = w[++i]; continue; }
+      if (funds[t]) { out.items.push({ f: funds[t] }); continue; }
+      if (t === 'anon' || t === 'anonymous') { out.person = { env: '', name: 'Anonymous', anon: true }; continue; }
+      const env = this.people.find((p) => p.env && p.env === t.replace('#', ''));
+      if (env) { out.person = env; continue; }
+      if (/^\$?\d+(\.\d{1,2})?$/.test(t)) { out.items.push({ n: parseFloat(t.replace('$', '')) }); continue; }
+      rest.push(t);
     }
     if (!out.person && rest.length) {
-      const hits = people.concat(s.added).filter(p => rest.every(r => p.name.toLowerCase().indexOf(r) >= 0))
-      out.person = hits.length === 1 ? hits[0] : null
-      out.ambiguous = hits.length > 1
-      out.hits = hits; out.rest = rest
+      const hits = this.people.concat(added).filter((p) => rest.every((r) => p.name.toLowerCase().indexOf(r) >= 0));
+      out.person = hits.length === 1 ? hits[0] : null;
+      out.ambiguous = hits.length > 1;
+      out.hits = hits; out.rest = rest;
     }
-    const lines = []; let total = null
-    const it = out.items
-    const isN = x => x && x.n !== undefined
-    const off = isN(it[0]) && isN(it[1]) ? 1 : 0
-    const tail = it.slice(off)
-    const amountFirst = tail.length >= 4 && tail.length % 2 === 0 && tail.every((x, i) => i % 2 === 0 ? isN(x) : !!x.f)
+    const lines = []; let total = null;
+    const it = out.items;
+    const isN = (x) => x && x.n !== undefined;
+    const off = isN(it[0]) && isN(it[1]) ? 1 : 0;
+    const tail = it.slice(off);
+    const amountFirst = tail.length >= 4 && tail.length % 2 === 0 && tail.every((x, i) => i % 2 === 0 ? isN(x) : !!x.f);
     if (amountFirst) {
-      for (let i = 0; i < tail.length; i += 2) lines.push({ fund: tail[i + 1].f, amt: tail[i].n, explicit: true })
-      if (off) total = it[0].n
+      for (let i = 0; i < tail.length; i += 2) lines.push({ fund: tail[i + 1].f, amt: tail[i].n, explicit: true });
+      if (off) total = it[0].n;
     }
     for (let i = 0; !amountFirst && i < it.length; i++) {
       if (it[i].f) {
-        const nx = it[i + 1]
-        if (nx && nx.n !== undefined) { lines.push({ fund: it[i].f, amt: nx.n, explicit: true }); i++ }
-        else lines.push({ fund: it[i].f, amt: null })
-      } else if (total === null) total = it[i].n
+        const nx = it[i + 1];
+        if (nx && nx.n !== undefined) { lines.push({ fund: it[i].f, amt: nx.n, explicit: true }); i++; }
+        else lines.push({ fund: it[i].f, amt: null });
+      } else if (total === null) total = it[i].n;
     }
-    const known = lines.reduce((a, l) => a + (l.amt || 0), 0)
-    if (total === null && lines.length && lines.every(l => l.amt !== null)) total = known
-    out.total = total
+    const known = lines.reduce((a, l) => a + (l.amt || 0), 0);
+    if (total === null && lines.length && lines.every((l) => l.amt !== null)) total = known;
+    out.total = total;
     if (total !== null) {
-      let rem = total - known
-      const open = lines.find(l => l.amt === null)
-      if (open) { open.amt = Math.max(rem, 0); open.rest = true; rem = 0 }
-      lines.filter(l => l.amt === null).forEach(l => { l.amt = 0 })
+      let rem = total - known;
+      const open = lines.find((l) => l.amt === null);
+      if (open) { open.amt = Math.max(rem, 0); open.rest = true; rem = 0; }
+      lines.filter((l) => l.amt === null).forEach((l) => { l.amt = 0; });
       if (rem > 0.001) {
-        const fund = out.sticky.fund || s.stickyFund
-        const same = lines.find(l => l.fund === fund)
-        if (same) same.amt += rem; else lines.push({ fund, amt: rem, rest: true, carried: true })
+        const fund = out.sticky.fund || this.state.stickyFund;
+        const same = lines.find((l) => l.fund === fund);
+        if (same) same.amt += rem; else lines.push({ fund, amt: rem, rest: true, carried: true });
       }
-      out.over = rem < -0.001 ? -rem : 0
+      out.over = rem < -0.001 ? -rem : 0;
     }
-    out.lines = lines.reduce((acc, l) => { const m = acc.find(x => x.fund === l.fund); if (m) { m.amt += l.amt; m.rest = m.rest && l.rest } else acc.push(l); return acc }, [])
-      .filter(l => l.amt > 0.001 || lines.length === 1)
-    return out
+    out.lines = lines.reduce((acc, l) => { const m = acc.find((x) => x.fund === l.fund); if (m) { m.amt += l.amt; m.rest = m.rest && l.rest; } else acc.push(l); return acc; }, []).filter((l) => l.amt > 0.001 || lines.length === 1);
+    return out;
   }
-
-  function commit() {
-    const p = parse(s.q)
-    if (p.sticky.fund) s.stickyFund = p.sticky.fund
-    if (p.sticky.method) s.stickyMethod = p.sticky.method
+  commit(q = this.state.q, added = this.state.added) {
+    const s = this.state;
+    const p = this.parse(q, added);
+    const next = { q: '' };
+    if (p.sticky.fund) next.stickyFund = p.sticky.fund;
+    if (p.sticky.method) next.stickyMethod = p.sticky.method;
     if (p.person && p.total !== null && !p.over) {
-      const no = s.rows.reduce((m, r) => Math.max(m, r.no), 0) + 1
-      s.rows = [{ no, env: p.person.env, name: p.person.name, anon: !!p.person.anon, isNew: !!p.person.isNew, method: p.method || s.stickyMethod, check: p.check || '', lines: p.lines.map(l => ({ fund: l.fund, amt: l.amt })), fresh: true }]
-        .concat(s.rows.map(r => ({ ...r, fresh: false })))
-      setQ('')
-      markSaving()
-      $('#list').scrollTop = 0
-    } else if (p.sticky.fund || p.sticky.method) setQ('')
-    render()
+      const no = s.rows.reduce((m, r) => Math.max(m, r.no), s.olderCount) + 1;
+      next.rows = [{ no, env: p.person.env, name: p.person.name, anon: !!p.person.anon, isNew: !!p.person.isNew, method: p.method || s.stickyMethod, check: p.check || '', lines: p.lines.map((l) => ({ fund: l.fund, amt: l.amt })), fresh: true }].concat(s.rows.map((r) => ({ ...r, fresh: false })));
+    } else if (!p.sticky.fund && !p.sticky.method) return;
+    this.setState(next);
+    if (next.rows) this.markSaving();
   }
-  function setQ(v) { s.q = v; $('#q').value = v }
-  function markSaving() {
-    s.saveState = 'saving'; s.everSaved = true
-    clearTimeout(saveTimer)
-    saveTimer = setTimeout(() => { s.saveState = 'saved'; renderHead() }, 900)
+  applyChoice(c, others) {
+    const added = c.kind === 'new' ? this.state.added.concat([{ env: '', name: c.name, isNew: true }]) : this.state.added;
+    const q = ((c.kind === 'new' ? c.name.toLowerCase() : (c.kind === 'anon' ? 'anon' : (c.env || c.name.toLowerCase()))) + ' ' + others).trim();
+    this.setState({ added, q, pick: 0 });
+    this.commit(q, added);
   }
-  const fmtDate = iso => {
-    const dt = new Date(iso + 'T12:00:00')
-    if (isNaN(dt)) return iso
-    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== 2026 ? ', ' + dt.getFullYear() : '')
+  markSaving() {
+    this.setState({ saveState: 'saving', everSaved: true });
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => this.setState({ saveState: 'saved' }), 900);
   }
-  const title = ws => ws.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(' ')
-  const totalOf = () => s.rows.reduce((a, r) => a + sum(r.lines), 0)
-
-  // ── Header: name, date, rolling total, save status ──
-  const odoSlots = []
-  function buildOdo() {
-    const el = $('#odo')
-    const add = (html, kind) => { const b = document.createElement('span'); b.innerHTML = `<span class="strip">${html}</span>`; el.appendChild(b); odoSlots.push({ b, kind }) }
-    const strip = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9'
-    for (let i = 0; i < 7; i++) { add(strip, 'd'); if (i === 0 || i === 3) add(',', 'l') }
-    add('.', 'l'); add(strip, 'd'); add(strip, 'd')
+  componentWillUnmount() { clearTimeout(this.saveTimer); }
+  commitName() {
+    const d = this.state.nameDraft;
+    if (d === null) return;
+    const v = d.trim();
+    this.setState({ nameDraft: null, batchName: v || this.state.batchName });
+    if (v && v !== this.state.batchName) this.markSaving();
   }
-  function setOdo(total) {
-    const cents = Math.round(total * 100)
-    const ip = String(Math.floor(cents / 100)).padStart(7, '0'), fp = String(cents % 100).padStart(2, '0')
-    const firstSig = Math.min(ip.search(/[1-9]/) < 0 ? 6 : ip.search(/[1-9]/), 6)
-    const chars = []
-    for (let i = 0; i < 7; i++) { chars.push([ip[i], i < firstSig]); if (i === 0 || i === 3) chars.push([',', i < firstSig]) }
-    chars.push(['.', false], [fp[0], false], [fp[1], false])
-    chars.forEach(([ch, hidden], i) => {
-      const slot = odoSlots[i]
-      slot.b.style.width = hidden ? '0' : (slot.kind === 'd' ? '0.6em' : 'auto')
-      if (slot.kind === 'd') slot.b.firstChild.style.transform = `translateY(-${parseInt(ch, 10) * 1.2}em)`
-    })
+  commitDate() {
+    const d = this.state.dateDraft;
+    if (d === null) return;
+    this.setState({ dateDraft: null, batchDate: d || this.state.batchDate });
+    if (d && d !== this.state.batchDate) this.markSaving();
   }
-
-  function renderHead() {
-    const count = s.rows.length
-    $('#name-slot').innerHTML = s.nameDraft === null
-      ? `<button class="ttl name" type="button" data-act="edit-name" aria-label="Rename batch, currently ${esc(s.batchName)}">${esc(s.batchName)}${PEN}</button>`
-      : `<input class="inl" data-k="name" value="${esc(s.nameDraft)}" aria-label="Batch name" style="width:280px;height:30px;font-size:19px;font-weight:600">`
-    $('#date-slot').innerHTML = s.dateDraft === null
-      ? `<button class="ttl date" type="button" data-act="edit-date" aria-label="Change batch date, currently ${fmtDate(s.batchDate)}"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>${fmtDate(s.batchDate)}${PEN}</button>`
-      : `<input class="inl" type="date" data-k="date" value="${esc(s.dateDraft)}" aria-label="Batch date" style="width:170px;height:26px;font-size:13px">`
-    $('#count').textContent = count === 0 ? 'No entries yet' : (count === 1 ? '1 entry' : count + ' entries')
-    $('#total-live').textContent = 'Batch total ' + money(totalOf())
-    setOdo(totalOf())
-    const idle = count === 0 && !s.everSaved
-    $('#dot').hidden = idle
-    const st = $('#status')
-    st.className = 'status' + (s.saveState === 'saving' ? ' wait' : '')
-    st.innerHTML = s.saveState === 'saving'
-      ? '<svg class="spin" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6"/></svg>Saving…'
-      : (idle ? '' : '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Saved')
-    $('#submit').disabled = !count
+  fmtDate(iso) {
+    const dt = new Date(iso + 'T12:00:00');
+    if (isNaN(dt)) return iso;
+    return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()] + ', ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== 2026 ? ', ' + dt.getFullYear() : '');
   }
-
-  // ── Live preview under the entry line ───────────────
-  const m0 = n => '$' + (Math.abs(n - Math.round(n)) > 0.001 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  // Suggestions offered when the typed name matches several members or none.
-  function choicesFor(p) {
-    const unknown = !p.person && !p.ambiguous && p.rest.length > 0
-    if (p.ambiguous) return p.hits.map(h => ({ kind: 'member', env: h.env, name: h.name, label: h.name + (h.env ? ' · ' + h.env : ' · new') }))
-    if (unknown) return [{ kind: 'new', name: title(p.rest), label: `Add “${title(p.rest)}” as new member` }, { kind: 'anon', label: 'Record as anonymous' }]
-    return []
+  odo(total) {
+    const cents = Math.round(total * 100);
+    const ip = String(Math.floor(cents / 100)).padStart(7, '0'), fp = String(cents % 100).padStart(2, '0');
+    const firstSig = Math.min(ip.search(/[1-9]/) < 0 ? 6 : ip.search(/[1-9]/), 6);
+    const strip = '0\n1\n2\n3\n4\n5\n6\n7\n8\n9';
+    const out = [];
+    const digit = (d, hidden) => ({ text: strip, box: 'display: inline-block; height: 1.2em; overflow: hidden; width: ' + (hidden ? '0' : '0.6em'),
+      strip: 'display: block; white-space: pre-line; transform: translateY(-' + (parseInt(d, 10) * 1.2) + 'em)' });
+    const lit = (ch, hidden) => ({ text: ch, box: 'display: inline-block; height: 1.2em; overflow: hidden; width: ' + (hidden ? '0' : 'auto'), strip: 'display: block' });
+    for (let i = 0; i < 7; i++) {
+      out.push(digit(ip[i], i < firstSig));
+      if (i === 0 || i === 3) out.push(lit(',', i < firstSig));
+    }
+    out.push(lit('.', false)); out.push(digit(fp[0], false)); out.push(digit(fp[1], false));
+    return out;
   }
-  const pickIndex = opts => opts.length ? (((s.pick || 0) % opts.length) + opts.length) % opts.length : 0
-  function applyChoice(o, p) {
-    if (o.kind === 'new') s.added = s.added.concat([{ env: '', name: o.name, isNew: true }])
-    const lead = o.kind === 'new' ? o.name.toLowerCase() : (o.kind === 'anon' ? 'anon' : (o.env || o.name.toLowerCase()))
-    setQ((lead + ' ' + others(p)).trim())
-    s.pick = 0
-    commit()
-    q.focus()
+  startEdit(r) {
+    this.setState({ edit: { no: r.no, env: r.anon ? 'anon' : (r.isNew ? 'new:' + r.name : r.env), method: r.method, check: r.check, total: this.sum(r.lines).toFixed(2), lines: r.lines.map((l) => ({ fund: l.fund, amt: l.amt.toFixed(2) })) } });
   }
-  function renderPreview() {
-    const p = parse(s.q)
-    let who = '<span class="who idle">Type a name or envelope no.</span>', tag = ''
-    if (p.person) { who = `<span class="who">${esc(p.person.name)}</span>`; tag = p.person.anon ? '' : (p.person.isNew ? '<span class="wtag new">new member</span>' : `<span class="wtag">#${esc(p.person.env)}</span>`) }
-    else if (p.ambiguous) who = `<span class="who bad">${p.hits.length} members match “${esc(p.rest.join(' '))}”</span>`
-    else if (p.rest.length) who = `<span class="who bad">No member named “${esc(p.rest.join(' '))}”</span>`
-    const opts = choicesFor(p), pk = pickIndex(opts)
-    const extra = opts.length ? `<div class="picks">${opts.map((o, i) => `<button class="choice" type="button" data-act="choose" data-i="${i}" aria-pressed="${i === pk}">${esc(o.label)}${i === pk ? '<span class="key sm">Enter</span>' : ''}</button>`).join('')}<span class="hint"><span class="key sm">Tab</span> to switch</span></div>` : ''
-
-    const method = p.method || p.sticky.method || s.stickyMethod
-    const multi = p.total !== null && p.lines.length > 1
-    let items, err = ''
+  patch(fn) { const d = this.state.edit; this.setState({ edit: fn({ ...d, lines: d.lines.map((l) => ({ ...l })) }) }); }
+  balance(d) { return (parseFloat(d.total) || 0) - this.sum(d.lines); }
+  saveEdit() {
+    const d = this.state.edit;
+    if (!d || Math.abs(this.balance(d)) > 0.001) return;
+    const person = d.env === 'anon' ? { env: '', name: 'Anonymous', anon: true } : (d.env.indexOf('new:') === 0 ? { env: '', name: d.env.slice(4), isNew: true } : this.people.find((p) => p.env === d.env));
+    this.setState({ edit: null, rows: this.state.rows.map((r) => r.no !== d.no ? r : { ...r, env: person.env, name: person.name, anon: !!person.anon, isNew: !!person.isNew, method: d.method, check: d.method === 'Check' ? d.check : '', lines: d.lines.filter((l) => parseFloat(l.amt) > 0).map((l) => ({ fund: l.fund, amt: parseFloat(l.amt) })), fresh: false }) });
+    this.markSaving();
+  }
+  summary(rows) {
+    const donors = new Set(), by = {};
+    let anon = 0;
+    rows.forEach((r) => {
+      if (r.anon) anon++; else donors.add(r.env || 'n:' + r.name);
+      r.lines.forEach((l) => { const b = by[l.fund] || (by[l.fund] = { amt: 0, gifts: 0 }); b.amt += parseFloat(l.amt) || 0; b.gifts++; });
+    });
+    const fundRows = Object.keys(by).sort((a, b) => by[b].amt - by[a].amt).map((k) => ({ fund: k, gifts: String(by[k].gifts), amount: this.money(by[k].amt) }));
+    return { donorCount: String(donors.size), hasAnon: anon > 0, anonNote: 'Plus ' + anon + (anon === 1 ? ' anonymous gift' : ' anonymous gifts') + ', not counted as donors.', fundRows };
+  }
+  _rv() {
+    const s = this.state;
+    const p = this.parse(s.q);
+    const has = !!s.q.trim();
+    const total = s.olderTotal + s.rows.reduce((a, r) => a + this.sum(r.lines), 0);
+    const count = s.olderCount + s.rows.length;
+    const diff = total - this.counted;
+    const big = 'font-size: 20px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ';
+    let whoName = 'Type a name or envelope no.', whoTag = '', whoColor = 'var(--muted)', whoWeight = '';
+    const unknown = !p.person && !p.ambiguous && p.rest.length > 0;
+    const title = (ws) => ws.map((x) => x.charAt(0).toUpperCase() + x.slice(1)).join(' ');
+    const others = () => s.q.trim().split(/\s+/).filter((t) => p.rest.indexOf(t.toLowerCase()) < 0).join(' ');
+    if (p.person) { whoName = p.person.name; whoTag = p.person.anon ? '' : (p.person.isNew ? 'new member' : '#' + p.person.env); whoColor = 'var(--text-strong)'; }
+    else if (p.ambiguous) { whoName = p.hits.length + ' members match “' + p.rest.join(' ') + '”'; whoColor = 'var(--err)'; }
+    else if (p.rest.length) { whoName = 'No member named “' + p.rest.join(' ') + '”'; whoColor = 'var(--err)'; }
+    else whoWeight = 'font-weight: 400; ';
+    const opts = p.ambiguous ? p.hits.map((h) => ({ kind: 'member', env: h.env, name: h.name, label: h.name + (h.env ? ' · ' + h.env : ' · new') }))
+      : (unknown ? [{ kind: 'new', name: title(p.rest), label: 'Add “' + title(p.rest) + '” as new member' }, { kind: 'anon', label: 'Record as anonymous' }] : []);
+    const pick = opts.length ? (((s.pick || 0) % opts.length) + opts.length) % opts.length : 0;
+    const choiceOn = 'display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer';
+    const choiceOff = 'display: flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--field-line); border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer';
+    const choices = opts.map((o, i) => ({ label: o.label, on: i === pick, style: i === pick ? choiceOn : choiceOff, pick: () => this.applyChoice(o, others()) }));
+    const method = p.method || p.sticky.method || s.stickyMethod;
+    const ok = !!p.person && p.total !== null && !p.over;
+    const m0 = (n) => '$' + (Math.abs(n - Math.round(n)) > 0.001 ? n.toFixed(2) : String(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    let fundItems, fundErr = '';
+    const multi = p.total !== null && p.lines.length > 1;
     if (p.total !== null) {
-      items = p.lines.map(l => `<span class="fi"><span class="n">${esc(l.fund)}</span>${multi ? `<span class="num a">${m0(l.amt)}</span>` : ''}</span>`).join('')
-      if (p.over) err = `Funds are ${m0(p.over)} over the amount`
-    } else items = `<span class="fi"><span class="n idle">${esc(p.sticky.fund || s.stickyFund)}</span></span>`
-
-    $('#preview').innerHTML = `
-      <div><span class="lbl">Giver</span><span class="wl">${who}${tag}</span>${extra}</div>
-      <div><span class="lbl">Amount</span><span class="num amt ${p.total !== null ? '' : 'idle'}">${p.total !== null ? money(p.total) : '$0.00'}</span><span class="sub">${esc(method + (p.check ? ' ' + p.check : ''))}</span></div>
-      <div><span class="lbl">${multi ? p.lines.length + ' funds' : 'Fund'}</span><div class="fwrap ${multi ? 'multi' : ''}">${items}</div>${err ? `<span class="ferr">${esc(err)}</span>` : ''}</div>`
-    $('#record').disabled = !(p.person && p.total !== null && !p.over)
-  }
-
-  // ── Entries list and inline edit ────────────────────
-  const balance = d => (parseFloat(d.total) || 0) - sum(d.lines)
-  const balText = d => {
-    const bal = balance(d)
-    if (Math.abs(bal) < 0.001) return ''
-    return bal > 0 ? money(bal) + ' left to assign' : money(-bal) + ' over the amount'
-  }
-  function editHtml(r) {
-    const d = s.edit, even = Math.abs(balance(d)) < 0.001
-    const opts = BASE_PEOPLE.map(p => [p.env, p.name + ' · ' + p.env])
-    if (!opts.some(o => o[0] === d.env) && d.env !== 'anon' && d.env.indexOf('new:') !== 0) { const p = people.find(x => x.env === d.env); if (p) opts.push([p.env, p.name + ' · ' + p.env]) }
-    opts.push(['anon', 'Anonymous'])
-    if (d.env.indexOf('new:') === 0) opts.push([d.env, d.env.slice(4) + ' · new member'])
-    const n = d.lines.length
-    return `<div class="ed" data-edit>
-      <div class="g">
-        <span class="num" style="font-size:13px;color:var(--accent)">${pad(r.no)}</span>
-        <label style="display:flex;min-width:0"><span class="sr">Giver</span><select class="f" data-k="e-env">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === d.env ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-        <label style="display:flex"><span class="sr">Method</span><select class="f" data-k="e-method">${METHODS.map(m => `<option ${m === d.method ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-        ${d.method === 'Check' ? `<label style="display:flex"><span class="sr">Check number</span><input class="f num" data-k="e-check" value="${esc(d.check)}" placeholder="Check no." style="font-size:13px"></label>` : '<span></span>'}
-        <label style="display:flex"><span class="sr">Amount</span><input class="f num" data-k="e-total" value="${esc(d.total)}" inputmode="decimal" style="text-align:right;font-size:13px"></label>
-        <span></span>
-      </div>
-      ${d.lines.map((l, i) => `
-      <div class="g">
-        <span></span>
-        <span class="fl-l">${i === 0 ? (n > 1 ? 'Funds' : 'Fund') : ''}</span>
-        <label style="display:flex;grid-column:span 2"><span class="sr">Fund</span><select class="f" data-k="e-fund" data-i="${i}">${FUNDS.map(f => `<option ${f === l.fund ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
-        <label style="display:flex"><span class="sr">Amount for this fund</span><input class="f num" data-k="e-amt" data-i="${i}" value="${esc(l.amt)}" inputmode="decimal" style="text-align:right;font-size:13px"></label>
-        ${n > 1 ? `<button class="x" type="button" data-act="e-remove-line" data-i="${i}" aria-label="Remove ${esc(l.fund)}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>` : '<span></span>'}
-      </div>`).join('')}
-      <div class="g">
-        <span></span>
-        <span class="bal">${esc(balText(d))}</span>
-        <button class="add" type="button" data-act="e-add-line" style="grid-column:span 2"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Split into another fund</button>
-      </div>
-      <div class="acts">
-        <button class="del2" type="button" data-act="e-delete">Delete entry</button>
-        <span class="ehint"><span class="key sm">Enter</span> saves · <span class="key sm">Esc</span> cancels</span>
-        <button class="btn" type="button" data-act="e-cancel">Cancel</button>
-        <button class="go" type="button" data-act="e-save" ${even ? '' : 'disabled'}>Save</button>
-      </div>
-    </div>`
-  }
-  function rowHtml(r) {
-    if (s.edit && s.edit.no === r.no) return editHtml(r)
-    const split = r.lines.length > 1, open = split && !!s.expanded[r.no]
-    return `<div class="rw"><button class="r ${open ? 'open' : ''} ${r.fresh ? 'fresh' : ''}" type="button" data-act="open" data-no="${r.no}" aria-label="Edit entry ${pad(r.no)}">
-      <span class="cols">
-        <span class="num no">${pad(r.no)}</span>
-        <span class="nm"><b>${esc(r.name)}</b><span class="env ${r.isNew ? 'new' : ''}">${r.isNew ? 'new member' : esc(r.env)}</span></span>
-        <span class="t2">${esc(r.method + (r.check ? ' ' + r.check : ''))}</span>
-        <span class="t2">${split ? '' : esc(r.lines[0].fund)}</span>
-        <span class="num ra">${money(sum(r.lines))}</span>
-      </span>
-      ${open ? r.lines.map(l => `<span class="cols ln"><span></span><span></span><span></span><span class="t2">${esc(l.fund)}</span><span class="num ra">${money(l.amt)}</span></span>`).join('') : ''}
-    </button>${split ? `<button class="tg" type="button" data-act="toggle" data-no="${r.no}" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} fund split for entry ${pad(r.no)}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>${r.lines.length} funds</button>` : ''}</div>`
-  }
-  function renderList() {
-    const head = '<div class="lh cols"><span>No.</span><span>Giver</span><span>Method</span><span>Fund</span><span style="text-align:right">Amount</span></div>'
-    $('#list').innerHTML = head + (s.rows.length ? s.rows.map(rowHtml).join('') : `
-      <div class="empty">
-        <h2>No entries yet</h2>
-        <p>Type a giver, an amount and a fund above, then press <span class="key">Enter</span>.</p>
-        <button class="btn" type="button" data-act="example" style="display:flex;align-items:center;gap:10px;height:44px;margin-top:6px;padding:0 14px;border-radius:10px;font-size:14px">Fill in an example<span class="num" style="font-size:13px;color:var(--muted)">grace chen 100 chk 1047 general</span></button>
-      </div>`)
-  }
-  function startEdit(r) {
-    s.edit = { no: r.no, env: r.anon ? 'anon' : (r.isNew ? 'new:' + r.name : r.env), method: r.method, check: r.check, total: sum(r.lines).toFixed(2), lines: r.lines.map(l => ({ fund: l.fund, amt: l.amt.toFixed(2) })) }
-    renderList()
-    const f = $('[data-edit] [data-k="e-total"]'); f.focus(); f.select()
-  }
-  function saveEdit() {
-    const d = s.edit
-    if (!d || Math.abs(balance(d)) > 0.001) return
-    const person = d.env === 'anon' ? { env: '', name: 'Anonymous', anon: true } : (d.env.indexOf('new:') === 0 ? { env: '', name: d.env.slice(4), isNew: true } : people.find(p => p.env === d.env))
-    s.rows = s.rows.map(r => r.no !== d.no ? r : { ...r, env: person.env, name: person.name, anon: !!person.anon, isNew: !!person.isNew, method: d.method, check: d.method === 'Check' ? d.check : '', lines: d.lines.filter(l => parseFloat(l.amt) > 0).map(l => ({ fund: l.fund, amt: parseFloat(l.amt) })), fresh: false })
-    s.edit = null
-    markSaving(); render(); $('#q').focus()
-  }
-
-  // ── Submit dialog ───────────────────────────────────
-  function renderDialog() {
-    if (!s.submitOpen) { $('#dialog').innerHTML = ''; return }
-    const donors = new Set(), by = {}
-    let anon = 0
-    s.rows.forEach(r => {
-      if (r.anon) anon++; else donors.add(r.env || 'n:' + r.name)
-      r.lines.forEach(l => { const b = by[l.fund] || (by[l.fund] = { amt: 0, gifts: 0 }); b.amt += parseFloat(l.amt) || 0; b.gifts++ })
-    })
-    const fundRows = Object.keys(by).sort((a, b) => by[b].amt - by[a].amt)
-    $('#dialog').innerHTML = `<div class="scrim" data-act="scrim">
-      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sb-title">
-        <div style="display:flex;flex-direction:column;gap:4px;padding:22px 24px 16px">
-          <h2 id="sb-title">Submit this batch?</h2>
-          <span style="font-size:14px;color:var(--muted)">${esc(s.batchName)} · ${fmtDate(s.batchDate)}</span>
-        </div>
-        <div class="stats">
-          <div><span class="lbl">Donors</span><b>${donors.size}</b></div>
-          <div><span class="lbl">Entries</span><b>${s.rows.length}</b></div>
-          <div><span class="lbl">Total</span><b>${money(totalOf())}</b></div>
-        </div>
-        ${anon ? `<span style="padding:0 24px 14px;font-size:13px;color:var(--muted)">Plus ${anon} anonymous gift${anon === 1 ? '' : 's'}, not counted as donors.</span>` : ''}
-        <div class="ftab">
-          <div><span>Fund</span><span class="rt">Gifts</span><span class="rt">Amount</span></div>
-          ${fundRows.map(f => `<div><span style="color:var(--text-strong);font-weight:500">${esc(f)}</span><span class="num rt" style="color:var(--muted)">${by[f].gifts}</span><span class="num rt" style="color:var(--text-strong)">${money(by[f].amt)}</span></div>`).join('')}
-          <div class="tot"><span>Total</span><span class="num rt">${money(totalOf())}</span></div>
-        </div>
-        <div class="foot">
-          <span style="flex-grow:1;font-size:13px;color:var(--muted)">You can still reopen a submitted batch to fix an entry.</span>
-          <button class="btn" type="button" data-act="close-submit" style="height:44px;padding:0 16px;border-radius:10px;font-size:14px">Keep entering</button>
-          <button class="go" type="button" data-act="confirm-submit">Submit batch</button>
-        </div>
-      </div></div>`
-    $('[data-act="confirm-submit"]').focus()
-  }
-
-  function renderCfg() {
-    if (!s.cfgOpen) { $('#cfg-dialog').innerHTML = ''; return }
-    const sc = [['Enter', 'Record the entry'], ['Tab', 'Switch between suggested givers'], ['Up', 'Edit the last entry, when the box is empty'], ['0412', 'Find a giver by envelope number'], ['chk 1047', 'Paid by check, with its number'], ['anon', 'A gift with no name'], ['@missions', 'Make Missions the default fund']]
-    $('#cfg-dialog').innerHTML = `<div class="scrim" data-act="cfg-scrim">
-      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ed-title" style="width:460px">
-        <div style="display:flex;flex-direction:column;gap:4px;padding:22px 24px 18px">
-          <h2 id="ed-title">Entry defaults</h2>
-          <span style="font-size:14px;color:var(--muted)">Used when an entry doesn’t name a method or fund.</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:16px;padding:0 24px 20px">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <span class="fld" id="ed-method">Method</span>
-            <div class="seg" role="group" aria-labelledby="ed-method">${METHODS.map(m => `<button type="button" data-act="set-method" data-m="${m}" aria-pressed="${m === s.stickyMethod}">${m}</button>`).join('')}</div>
-          </div>
-          <label style="display:flex;flex-direction:column;gap:8px"><span class="fld">Fund</span>
-            <select class="f" data-k="cfg-fund" style="height:40px">${FUNDS.map(f => `<option ${f === s.stickyFund ? 'selected' : ''}>${f}</option>`).join('')}</select></label>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;padding:18px 24px 20px;border-top:1px solid var(--divider);background:var(--panel-2);overflow-y:auto">
-          <h3>Typing shortcuts</h3>
-          <div class="sc">${sc.map(([k, v]) => `<span><span class="key">${esc(k)}</span></span><span>${esc(v)}</span>`).join('')}</div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;padding:14px 24px 18px;border-top:1px solid var(--divider)">
-          <button class="go" type="button" data-act="close-cfg">Done</button>
-        </div>
-      </div></div>`
-  }
-  const closeCfg = () => { s.cfgOpen = false; renderCfg(); q.focus() }
-
-  function render() { renderHead(); renderPreview(); renderList(); renderDialog(); renderCfg() }
-
-  // ── Events ─────────────────────────────────────────
-  const q = $('#q')
-  q.addEventListener('input', () => { s.q = q.value; s.pick = 0; renderPreview() })
-  q.addEventListener('keydown', e => {
-    const p = parse(s.q), opts = choicesFor(p)
-    if (opts.length && ((e.key === 'Tab' && !e.shiftKey) || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      e.preventDefault(); s.pick = pickIndex(opts) + (e.key === 'ArrowUp' ? -1 : 1); renderPreview(); return
+      fundItems = p.lines.map((l) => ({ fund: l.fund, amount: multi ? m0(l.amt) : '', style: 'color: var(--text-strong); font-weight: 500' }));
+      if (p.over) fundErr = 'Funds are ' + m0(p.over) + ' over the amount';
+    } else {
+      fundItems = [{ fund: p.sticky.fund || s.stickyFund, amount: '', style: 'color: var(--muted)' }];
     }
-    if (e.key === 'Enter') { e.preventDefault(); if (opts.length) applyChoice(opts[pickIndex(opts)], p); else commit() }
-    if (e.key === 'ArrowUp' && !s.q && s.rows.length) { e.preventDefault(); startEdit(s.rows[0]) }
-  })
-  $('#record').addEventListener('click', () => { commit(); q.focus() })
-  $('#cfg').addEventListener('click', () => { s.cfgOpen = true; renderCfg(); $('[data-act="close-cfg"]').focus() })
-  $('#submit').addEventListener('click', () => { s.submitOpen = true; s.edit = null; renderList(); renderDialog() })
-
-  const others = p => s.q.trim().split(/\s+/).filter(t => p.rest.indexOf(t.toLowerCase()) < 0).join(' ')
-  const closeSubmit = () => { s.submitOpen = false; renderDialog(); q.focus() }
-
-  document.addEventListener('click', e => {
-    if (e.target.closest('[data-noop]')) { e.preventDefault(); return }
-    const t = e.target.closest('[data-act]')
-    if (!t) return
-    const act = t.dataset.act
-    if (act === 'scrim') { if (e.target === t) closeSubmit(); return }
-    if (act === 'edit-name') { s.nameDraft = s.batchName; renderHead(); const f = $('[data-k="name"]'); f.focus(); f.select() }
-    if (act === 'edit-date') { s.dateDraft = s.batchDate; renderHead(); $('[data-k="date"]').focus() }
-    if (act === 'cfg-scrim') { if (e.target === t) closeCfg(); return }
-    if (act === 'close-cfg') closeCfg()
-    if (act === 'set-method') { s.stickyMethod = t.dataset.m; renderCfg(); renderPreview(); $(`[data-act="set-method"][data-m="${t.dataset.m}"]`).focus() }
-    if (act === 'choose') { const p = parse(s.q); applyChoice(choicesFor(p)[Number(t.dataset.i)], p) }
-    if (act === 'toggle') { const no = Number(t.dataset.no); s.expanded[no] = !s.expanded[no]; renderList(); const b = $(`[data-act="toggle"][data-no="${no}"]`); if (b) b.focus() }
-    if (act === 'example') { setQ('grace chen 100 chk 1047 general'); renderPreview(); q.focus() }
-    if (act === 'open') startEdit(s.rows.find(r => r.no === Number(t.dataset.no)))
-    if (act === 'e-add-line') { const d = s.edit, r0 = balance(d); d.lines.push({ fund: d.lines.some(l => l.fund === 'Missions') ? 'Building Fund' : 'Missions', amt: (r0 > 0 ? r0 : 0).toFixed(2) }); renderList() }
-    if (act === 'e-remove-line') { if (s.edit.lines.length > 1) s.edit.lines.splice(Number(t.dataset.i), 1); renderList() }
-    if (act === 'e-cancel') { s.edit = null; renderList(); q.focus() }
-    if (act === 'e-save') saveEdit()
-    if (act === 'e-delete') { const no = s.edit.no; s.edit = null; s.rows = s.rows.filter(r => r.no !== no); markSaving(); render(); q.focus() }
-    if (act === 'close-submit') closeSubmit()
-    if (act === 'confirm-submit') { const n = s.rows.length, tot = money(totalOf()); closeSubmit(); toast(`Batch submitted · ${n} entries · ${tot}`) }
-  })
-
-  // Edit-form fields update state in place, so typing keeps focus.
-  function refreshBalance() {
-    const d = s.edit, even = Math.abs(balance(d)) < 0.001
-    const el = $('[data-edit] .bal')
-    el.className = 'bal' + (even ? '' : ' bad')
-    el.textContent = balText(d)
-    $('[data-act="e-save"]').disabled = !even
+    const d = s.edit;
+    const bal = d ? this.balance(d) : 0;
+    const rows = s.rows.map((r) => {
+      const editing = !!d && d.no === r.no;
+      const isSplit = r.lines.length > 1;
+      const ex = s.expanded || {}, exp = isSplit && !!ex[r.no];
+      return {
+        no: String(r.no).padStart(3, '0'), env: r.isNew ? 'new member' : r.env, name: r.name,
+        envStyle: r.isNew ? 'font-size: 12px; color: var(--accent-text); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; white-space: nowrap' : 'font-family: \'JetBrains Mono\', monospace; font-size: 12px; color: var(--muted)',
+        dNewVal: d && d.env.indexOf('new:') === 0 ? d.env : 'new:', dNewLabel: d && d.env.indexOf('new:') === 0 ? d.env.slice(4) + ' · new member' : '', noNew: !(d && d.env.indexOf('new:') === 0),
+        editing, notEditing: !editing, isSplit, showLines: exp, expanded: exp,
+        splitLabel: r.lines.length + ' funds',
+        toggleLabel: (exp ? 'Hide' : 'Show') + ' fund split for entry ' + r.no,
+        chev: 'transition: transform .15s; transform: rotate(' + (exp ? 90 : 0) + 'deg)',
+        toggle: () => this.setState({ expanded: { ...ex, [r.no]: !exp } }),
+        isCheck: !!d && d.method === 'Check', notCheck: !(d && d.method === 'Check'),
+        methodLabel: r.method + (r.check ? ' ' + r.check : ''),
+        fundLabel: isSplit ? '' : r.lines[0].fund,
+        amount: this.money(this.sum(r.lines)),
+        lines: r.lines.map((l) => ({ fund: l.fund, amount: this.money(l.amt) })),
+        style: 'display: flex; flex-direction: column; flex: none; width: 100%; padding: 0 20px ' + (exp ? '10px' : '0') + '; border: 0; border-bottom: 1px solid var(--divider); text-align: left; font: inherit; cursor: pointer; background: ' + (r.fresh ? 'var(--accent-soft)' : 'transparent'),
+        open: () => this.startEdit(r),
+        dEnv: d && d.env, dMethod: d && d.method, dCheck: d && d.check, dTotal: d && d.total,
+        onEnv: (e) => this.patch((x) => ({ ...x, env: e.target.value })),
+        onMethod: (e) => this.patch((x) => ({ ...x, method: e.target.value })),
+        onCheck: (e) => this.patch((x) => ({ ...x, check: e.target.value })),
+        onTotal: (e) => this.patch((x) => { if (x.lines.length === 1) x.lines[0].amt = e.target.value; return { ...x, total: e.target.value }; }),
+        dLines: editing ? d.lines.map((l, i) => ({
+          fund: l.fund, amt: l.amt, label: i === 0 ? (d.lines.length > 1 ? 'Funds' : 'Fund') : '',
+          canRemove: d.lines.length > 1, noRemove: d.lines.length < 2,
+          onFund: (e) => this.patch((x) => { x.lines[i].fund = e.target.value; return x; }),
+          onAmt: (e) => this.patch((x) => { x.lines[i].amt = e.target.value; if (x.lines.length === 1) x.total = e.target.value; return x; }),
+          remove: () => this.patch((x) => { if (x.lines.length > 1) x.lines.splice(i, 1); return x; })
+        })) : [],
+        addLine: () => this.patch((x) => { const r0 = this.balance(x); x.lines.push({ fund: x.lines.some((l) => l.fund === 'Missions') ? 'Building Fund' : 'Missions', amt: (r0 > 0 ? r0 : 0).toFixed(2) }); return x; }),
+        balLabel: !editing || Math.abs(bal) < 0.001 ? '' : (bal > 0 ? this.money(bal) + ' left to assign' : this.money(-bal) + ' over the amount'),
+        balStyle: 'font-size: 12px; font-weight: 600; text-align: right; color: var(--err)',
+        cantSave: Math.abs(bal) > 0.001,
+        saveStyle: 'height: 34px; padding: 0 16px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; ' + (Math.abs(bal) > 0.001 ? 'background: var(--line); color: var(--muted); cursor: not-allowed' : 'background: var(--accent); color: var(--on-accent); cursor: pointer'),
+        onEditKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.saveEdit(); } if (e.key === 'Escape') { e.preventDefault(); this.setState({ edit: null }); } },
+        save: () => this.saveEdit(), cancel: () => this.setState({ edit: null }),
+        remove: () => { this.setState({ edit: null, rows: s.rows.filter((x) => x.no !== r.no) }); this.markSaving(); }
+      };
+    });
+    return {
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value, pick: 0 }),
+      onKey: (e) => {
+        if (opts.length && ((e.key === 'Tab' && !e.shiftKey) || e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); this.setState({ pick: pick + (e.key === 'ArrowUp' ? -1 : 1) }); return; }
+        if (e.key === 'Enter') { e.preventDefault(); if (opts.length) this.applyChoice(opts[pick], others()); else this.commit(); }
+        if (e.key === 'ArrowUp' && !s.q && s.rows.length) { e.preventDefault(); this.startEdit(s.rows[0]); }
+      },
+      record: () => this.commit(), cantRecord: !ok,
+      recordStyle: 'display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; ' + (ok ? 'background: var(--accent); color: var(--on-accent); cursor: pointer' : 'background: var(--line); color: var(--muted); cursor: not-allowed'),
+      whoName, whoTag, whoStyle: big + whoWeight + 'color: ' + whoColor,
+      whoTagStyle: whoTag === 'new member' ? 'flex: none; font-size: 12px; color: var(--accent-text); background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; white-space: nowrap' : 'flex: none; font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: var(--muted)',
+      whoChoices: opts.length > 0, choices,
+      amt: p.total !== null ? this.money(p.total) : '$0.00',
+      amtStyle: 'font-size: 20px; font-weight: 500; line-height: 1.25; color: ' + (p.total !== null ? 'var(--text-strong)' : 'var(--muted)'),
+      amtSub: method + (p.check ? ' ' + p.check : ''),
+      fundItems, fundErr, hasFundErr: !!fundErr, fundsLabel: multi ? p.lines.length + ' funds' : 'Fund',
+      fundsWrap: 'display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 2px; line-height: 1.25; font-size: ' + (multi ? '16px' : '20px'),
+      cfgOpen: !!s.cfgOpen, openCfg: () => this.setState({ cfgOpen: true }), closeCfg: () => this.setState({ cfgOpen: false }),
+      onCfgKey: (e) => { if (e.key === 'Escape') this.setState({ cfgOpen: false }); },
+      stickyFund: s.stickyFund, onStickyFund: (e) => this.setState({ stickyFund: e.target.value }),
+      methodOpts: ['Cash', 'Check', 'Card', 'Online'].map((m) => ({ label: m, on: s.stickyMethod === m, set: () => this.setState({ stickyMethod: m }),
+        style: 'height: 36px; border: 0; border-radius: 7px; font: inherit; font-size: 14px; cursor: pointer; ' + (s.stickyMethod === m ? 'background: var(--panel); color: var(--text-strong); font-weight: 600; box-shadow: var(--shadow-xs), 0 0 0 1px var(--line)' : 'background: transparent; color: var(--text-2)') })),
+      rows, count, total: this.money(total), yes: true, noRows: count === 0,
+      tryExample: () => this.setState({ q: 'grace chen 100 chk 1047 general' }),
+      odo: this.odo(total),
+      name: s.batchName, nameView: s.nameDraft === null, nameEdit: s.nameDraft !== null, nameDraft: s.nameDraft || '',
+      editName: () => this.setState({ nameDraft: s.batchName }),
+      onNameDraft: (e) => this.setState({ nameDraft: e.target.value }),
+      commitName: () => this.commitName(), onNameKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.commitName(); } if (e.key === 'Escape') this.setState({ nameDraft: null }); },
+      dateLabel: this.fmtDate(s.batchDate), dateView: s.dateDraft === null, dateEdit: s.dateDraft !== null, dateDraft: s.dateDraft || '',
+      editDate: () => this.setState({ dateDraft: s.batchDate }),
+      onDateDraft: (e) => this.setState({ dateDraft: e.target.value }),
+      commitDate: () => this.commitDate(), onDateKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.commitDate(); } if (e.key === 'Escape') this.setState({ dateDraft: null }); },
+      submitOpen: !!s.submitOpen, cantSubmit: !count,
+      openSubmit: () => this.setState({ submitOpen: true, edit: null }), closeSubmit: () => this.setState({ submitOpen: false }),
+      onSubmitKey: (e) => { if (e.key === 'Escape') this.setState({ submitOpen: false }); },
+      submitStyle: 'display: flex; align-items: center; height: 44px; padding: 0 16px; border: 0; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; ' + (count ? 'background: var(--accent); color: var(--on-accent); cursor: pointer' : 'background: var(--line); color: var(--muted); cursor: not-allowed'),
+      ...this.summary(s.rows),
+      saving: s.saveState === 'saving', saved: s.saveState === 'saved' && !(count === 0 && !s.everSaved),
+      countLabel: count === 0 ? 'No entries yet' : (count === 1 ? '1 entry' : count + ' entries'), showStatus: !(count === 0 && !s.everSaved),
+      statusLabel: s.saveState === 'saving' ? 'Saving…' : (count === 0 && !s.everSaved ? '' : 'Saved'),
+      statusStyle: 'display: flex; align-items: center; gap: 4px; font-size: 12px; color: ' + (s.saveState === 'saving' || (count === 0 && !s.everSaved) ? 'var(--muted)' : 'var(--ok)'),
+    };
   }
-  document.addEventListener('input', e => {
-    const k = e.target.dataset.k
-    if (!k) return
-    const v = e.target.value
-    if (k === 'name') s.nameDraft = v
-    if (k === 'date') s.dateDraft = v
-    if (k === 'e-check') s.edit.check = v
-    if (k === 'e-total') { s.edit.total = v; if (s.edit.lines.length === 1) { s.edit.lines[0].amt = v; $('[data-edit] [data-k="e-amt"]').value = v } refreshBalance() }
-    if (k === 'e-amt') { s.edit.lines[Number(e.target.dataset.i)].amt = v; if (s.edit.lines.length === 1) { s.edit.total = v; $('[data-edit] [data-k="e-total"]').value = v } refreshBalance() }
-  })
-  document.addEventListener('change', e => {
-    const k = e.target.dataset.k, v = e.target.value
-    if (k === 'e-env') s.edit.env = v
-    if (k === 'e-method') { s.edit.method = v; renderList(); $('[data-edit] [data-k="e-method"]').focus() }
-    if (k === 'cfg-fund') { s.stickyFund = v; renderPreview() }
-    if (k === 'e-fund') s.edit.lines[Number(e.target.dataset.i)].fund = v
-  })
-  function commitName() {
-    if (s.nameDraft === null) return
-    const v = s.nameDraft.trim(), changed = v && v !== s.batchName
-    s.batchName = v || s.batchName; s.nameDraft = null
-    if (changed) markSaving()
-    renderHead()
+  __rv0() {
+    return Object.assign(this._rv(), { themeName: (this.props.theme ?? 'light') });
   }
-  function commitDate() {
-    if (s.dateDraft === null) return
-    const d = s.dateDraft, changed = d && d !== s.batchDate
-    s.batchDate = d || s.batchDate; s.dateDraft = null
-    if (changed) markSaving()
-    renderHead()
+  __lk(f) { const fr = this.props.frame ?? 'desktop'; return f + (fr === 'tablet' ? '--tablet' : (fr === 'phone' ? '--phone' : '')) + '.dc.html'; }
+  renderVals() {
+    const dcLinks = {};
+    [["Login", "Login"], ["AuthForgot", "AuthForgot"], ["AuthSent", "AuthSent"], ["AuthEmail", "AuthEmail"], ["AuthReset", "AuthReset"], ["AuthExpired", "AuthExpired"], ["AuthDone", "AuthDone"], ["Home", "Home"], ["SplitInline", "SplitInline"], ["SplitInlineEmpty", "SplitInline--empty"], ["Attendance", "Attendance"], ["AttendanceKiosk", "AttendanceKiosk"], ["MemberDirectory", "MemberDirectory"], ["MemberSheet", "MemberSheet"], ["MemberNew", "MemberNew"], ["MemberAccount", "MemberAccount"], ["MemberAccountOther", "MemberAccountOther"], ["MemberGiving", "MemberGiving"], ["Settings", "Settings"], ["SettingsImport", "SettingsImport"], ["SettingsExport", "SettingsExport"], ["SettingsIntegrations", "SettingsIntegrations"]].forEach(([k, f]) => { dcLinks[k] = this.__lk(f); });
+    const dcRoot = this.props.embedded ? "container-type: inline-size; container-name: app; display: flex; position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-sans)" : "container-type: inline-size; container-name: app; position: relative; display: flex; width: 1440px; height: 900px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-sans)";
+    return Object.assign({}, this.__rv0(), { dcLinks, dcRoot });
   }
-  document.addEventListener('focusout', e => {
-    if (e.target.dataset.k === 'name') setTimeout(commitName)
-    if (e.target.dataset.k === 'date') setTimeout(commitDate)
-  })
-  document.addEventListener('keydown', e => {
-    const k = e.target.dataset && e.target.dataset.k
-    if (k === 'name') { if (e.key === 'Enter') { e.preventDefault(); commitName(); q.focus() } if (e.key === 'Escape') { s.nameDraft = null; renderHead(); q.focus() } }
-    if (k === 'date') { if (e.key === 'Enter') { e.preventDefault(); commitDate(); q.focus() } if (e.key === 'Escape') { s.dateDraft = null; renderHead(); q.focus() } }
-    if (e.target.closest && e.target.closest('[data-edit]')) {
-      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); saveEdit() }
-      if (e.key === 'Escape') { e.preventDefault(); s.edit = null; renderList(); q.focus() }
-    }
-    if (s.submitOpen && e.key === 'Escape') closeSubmit()
-    if (s.cfgOpen && e.key === 'Escape') closeCfg()
-  })
-
-  let tt
-  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 2800) }
-
-  $('#reset').addEventListener('click', () => { seed(); setQ(''); render(); q.focus() })
-  buildOdo()
-  seed()
-  render()
-  q.focus()
-})()
+}
+Component.prototype.__lk = function () { return '#'; };
+dcMount(Component, { embedded: true, theme: 'light', start: 'with entries', frame: 'desktop' });
 </script>
 </body>
 </html>
