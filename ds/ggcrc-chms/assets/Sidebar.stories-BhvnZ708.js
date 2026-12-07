@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Z as t,n}from"./iframe-B5gogAQU.js";import{n as r,r as i}from"./data-FXy99k09.js";var a,o,s,c;function l(){return(l=e((()=>{n(),r(),a={title:`Components/Sidebar`,component:t,args:{items:i,churchName:`GGCRC`},parameters:{dusk:{fullscreen:!0},docs:{description:{component:`Admin navigation on Night, in both themes. Labels follow the Locale toolbar.
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Z as t,n}from"./iframe-DjIwxEIE.js";import{n as r,r as i}from"./data-FXy99k09.js";var a,o,s,c;function l(){return(l=e((()=>{n(),r(),a={title:`Components/Sidebar`,component:t,args:{items:i,churchName:`GGCRC`},parameters:{dusk:{fullscreen:!0},docs:{description:{component:`Admin navigation on Night, in both themes. Labels follow the Locale toolbar.
 It changes shape with the \`app\` container: 232px with labels, and 76px of
 icons below bp-tablet. Below bp-phone DkAppShell hides it, and the page
 title opens the main nav instead (see TitleMenu). The phone tab bar went
