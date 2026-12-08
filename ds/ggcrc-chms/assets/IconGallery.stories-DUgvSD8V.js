@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-DK9xGEPQ.js";import{n as r,t as i}from"./Icon--jHfYk39.js";var a,o,s,c;function l(){return(l=e((()=>{r(),t(),a=n,o={title:`Foundations/Icon set`,tags:[`!autodocs`]},s={render:()=>({components:{UIcon:i},setup:()=>({groups:a}),template:`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n}from"./iframe-CPj2w8Hz.js";import{n as r,t as i}from"./Icon--jHfYk39.js";var a,o,s,c;function l(){return(l=e((()=>{r(),t(),a=n,o={title:`Foundations/Icon set`,tags:[`!autodocs`]},s={render:()=>({components:{UIcon:i},setup:()=>({groups:a}),template:`
       <div class="flex max-w-4xl flex-col gap-8">
         <section v-for="(icons, group) in groups" :key="group" class="flex flex-col gap-3">
           <h2 class="type-overline uppercase text-dk-muted">{{ group }}</h2>

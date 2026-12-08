@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,q as n}from"./iframe-DK9xGEPQ.js";import{i as r,n as i}from"./data-FXy99k09.js";var a,o,s,c,l,u;function d(){return(d=e((()=>{t(),i(),a={config:{rules:[{id:`aria-hidden-focus`,enabled:!1}]}},o={title:`Components/TitleMenu`,component:n,args:{title:`Offerings`,items:r},parameters:{docs:{story:{inline:!1,iframeHeight:380},description:{component:`The page title on a phone, as a button that opens the main nav. Below
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,q as n}from"./iframe-CPj2w8Hz.js";import{i as r,n as i}from"./data-FXy99k09.js";var a,o,s,c,l,u;function d(){return(d=e((()=>{t(),i(),a={config:{rules:[{id:`aria-hidden-focus`,enabled:!1}]}},o={title:`Components/TitleMenu`,component:n,args:{title:`Offerings`,items:r},parameters:{docs:{story:{inline:!1,iframeHeight:380},description:{component:`The page title on a phone, as a button that opens the main nav. Below
 bp-phone there's no sidebar and no tab bar, so this is how people get from
 Offerings to Members or Attendance. The main pages come first, then My
 account and Settings after a separator. The page you're on is marked.
